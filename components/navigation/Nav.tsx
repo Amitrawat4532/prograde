@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { lockScroll } from "@/lib/scroll";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { CartButton } from "@/components/products/BuyButton";
 
 const links = [
   { href: "/#work", label: "Work" },
@@ -14,6 +16,7 @@ const links = [
 ];
 
 export function Nav() {
+  const { user } = useAuth();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -93,6 +96,10 @@ export function Nav() {
         </ul>
 
         <div className="relative z-10 flex items-center gap-3">
+          <Link href="/account" className="meta link-u hidden py-1 text-ink-2 transition-colors hover:text-ink lg:inline" onClick={close}>
+            {user ? "Account" : "Sign in"}
+          </Link>
+          <CartButton className="meta flex h-10 items-center px-1 text-ink-2 transition-colors hover:text-ink" />
           <Link href="/#luts" className="btn btn-solid hidden! h-10! px-4! sm:inline-flex!" onClick={close}>
             Shop LUTs
           </Link>
@@ -146,6 +153,9 @@ export function Nav() {
             Shop LUTs
           </Link>
           <div className="meta flex justify-between text-muted">
+            <Link href="/account" onClick={close}>
+              {user ? "My account" : "Sign in"} →
+            </Link>
             <a href={site.social.instagram} target="_blank" rel="noreferrer">
               Instagram ↗
             </a>

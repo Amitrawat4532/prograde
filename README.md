@@ -52,20 +52,75 @@ On phones, hero and title images are deliberately shown as widescreen bands so 7
 Each pack has a `grade` in `lib/content.ts`. The before/after slider runs that grade over a real frame once,
 on a canvas (`lib/grading.ts`). Tune the numbers to match each real `.cube` file.
 
-## Selling: checkout & inquiries
+## Store, accounts & enquiries
 
-There is no payment processor in the project yet. Two ways to sell:
+| What | How | Server work |
+|---|---|---|
+| Contact, booking, "Build my website" | Form composes a message and opens **WhatsApp** (`components/ui/InquiryForm.tsx`) | none |
+| Sign in | **Supabase Auth** — email 6-digit code (email is the only provider) | none (browser ↔ Supabase) |
+| Profile, library, purchase history | Supabase tables, read from the browser under **RLS** (`/account`) | none |
+| Cart | Saved in the browser (`lib/cart.ts`); "Add to cart" + "Buy now" on every product | none |
+| Checkout (cart or single item) | **Razorpay** Checkout + 3 Supabase **Edge Functions** — one payment for the whole cart | only when someone buys |
+| Thank-you email | Sent by the Edge Function via **Resend** | — |
+| LUT download | Private Storage bucket, 2-minute signed link, owners only | none |
 
-1. **Hosted checkout (recommended)** — set `checkoutUrl` on a LUT pack, the bundle or a course in `lib/content.ts`
-   (Razorpay Payment Page, Gumroad, Lemon Squeezy, Cosmofeed…). The Buy button then goes straight there.
-2. **Order request (default)** — with `checkoutUrl: null`, Buy opens a short form handled by the Server Action in
-   `app/actions.ts`. Configure delivery in `.env.local` (see `.env.example`):
+Anonymous visitors never load the Supabase SDK or call Supabase. Until the env vars are set, Buy buttons fall back to
+an order message on WhatsApp / Instagram, so nothing looks broken.
 
-   - `INQUIRY_WEBHOOK_URL` and/or `INQUIRY_EMAIL` + `RESEND_API_KEY` → orders, course seats, bookings, contact
-   - `WEB_INQUIRY_WEBHOOK_URL` and/or `WEB_INQUIRY_EMAIL` → "Build my website" leads (go to the web studio, not Subodit)
+### Purchase flow
 
-   If nothing is configured, the form never pretends to send: it shows the prepared message with **Copy**,
-   **Instagram DM**, and (if set in `lib/site.ts`) **WhatsApp** / **Email** buttons.
+1. **Checkout** (cart) or **Buy now** (one item) → sign-in sheet if needed (email code — the page never reloads).
+2. `create-order` takes the list of product ids, prices them from `public.products` (never from the browser),
+   drops anything already owned and any pack covered by a bundle in the same cart, and creates **one** Razorpay order.
+3. Razorpay Checkout opens. On success, `verify-payment` checks the HMAC signature **and** asks Razorpay that the
+   payment is captured for the right amount, then marks the order paid and grants the product (bundles grant every pack).
+4. `razorpay-webhook` does the same if the tab was closed — fulfilment is idempotent, so the email is sent once.
+
+### One-time setup
+
+**1. Supabase project** (supabase.com → New project, region Mumbai)
+
+```bash
+npx supabase login
+npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase db push                     # tables, RLS, storage bucket, products + prices
+```
+
+- **Auth → Email templates → Magic Link:** include the code, e.g. `Your Prograde code: {{ .Token }}`.
+- **Auth → SMTP:** add Resend's SMTP (smtp.resend.com) — Supabase's built-in mailer is limited to a few emails an hour.
+- **Auth → URL configuration:** Site URL `https://prograde.in`, redirect URL `https://prograde.in/**`.
+- **Storage → luts:** upload `himalayan-mist.zip`, `monsoon-noir.zip`, `amber-reel.zip`, `storyreel.zip`
+  (names must match `file_path` in the products table).
+
+**2. Edge Functions**
+
+```bash
+cp supabase/.env.functions.example supabase/.env.functions   # fill in Razorpay + Resend keys
+npx supabase secrets set --env-file supabase/.env.functions
+npx supabase functions deploy create-order
+npx supabase functions deploy verify-payment
+npx supabase functions deploy razorpay-webhook --no-verify-jwt
+```
+
+**3. Razorpay → Webhooks:** URL `https://YOUR_PROJECT_REF.supabase.co/functions/v1/razorpay-webhook`,
+events `payment.captured`, `order.paid`, `payment.failed`, and the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+
+**4. Website env** (Vercel → Settings → Environment Variables): `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). Do **not** add the secret key there. Redeploy.
+
+Test end to end with `rzp_test_…` keys and Razorpay's test cards before switching to live keys.
+
+### Changing prices or adding products
+
+Prices are stored twice on purpose: `lib/content.ts` (what the page shows) and `public.products` (what Razorpay
+charges). Change both — edit the row in Supabase **Table Editor**, or update the seed in the migration and
+`npx supabase db push`. A new product needs a row there with the same `id` as its slug.
+
+### Enquiry routing
+
+- "Build my website" → `site.webStudio.whatsapp` (Krevia).
+- Booking / contact → `site.contact.whatsapp` (Subodit). **Add his number in `lib/site.ts`** — until then these
+  forms offer Copy + Instagram DM instead.
 
 ## Performance notes
 

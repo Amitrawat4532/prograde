@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { getLutPack, lutBundle, lutInstallSteps, lutPacks } from "@/lib/content";
 import { formatPrice, site } from "@/lib/site";
 import { BeforeAfter } from "@/components/products/BeforeAfter";
-import { BuyButton } from "@/components/products/BuyButton";
+import { AddToCartButton, BuyButton } from "@/components/products/BuyButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 export function generateStaticParams() {
@@ -80,7 +80,8 @@ async function Product({ params }: { params: PageProps<"/luts/[slug]">["params"]
                 )}
               </p>
               <div className="mt-6 flex flex-col gap-3">
-                <BuyButton item={item} price={p.price} checkoutUrl={p.checkoutUrl} label="Buy now" className="btn btn-amber h-14! justify-center" />
+                <BuyButton productId={p.slug} label="Buy now" className="btn btn-amber h-14! justify-center" />
+                <AddToCartButton productId={p.slug} className="btn h-12! justify-center" />
                 <p className="meta text-center text-muted">Secure payment · Download link by email</p>
               </div>
 
@@ -192,7 +193,10 @@ async function Product({ params }: { params: PageProps<"/luts/[slug]">["params"]
           <p className="text-sm font-semibold uppercase">{p.name}</p>
           <p className="meta text-amber">{formatPrice(p.price)}</p>
         </div>
-        <BuyButton item={item} price={p.price} checkoutUrl={p.checkoutUrl} label="Buy now" className="btn btn-amber h-11!" />
+        <div className="flex gap-2">
+          <AddToCartButton productId={p.slug} className="btn h-11! px-3!" />
+          <BuyButton productId={p.slug} label="Buy" className="btn btn-amber h-11! px-4!" />
+        </div>
       </div>
     </article>
   );

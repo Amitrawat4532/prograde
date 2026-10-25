@@ -32,6 +32,17 @@ export const site = {
     whatsapp: null as string | null,
   },
 
+  /** Business details shown on the policy pages (Razorpay checks these). */
+  legal: {
+    /** Who sells: the person or registered business name on the bank account. */
+    owner: "Subodit Arya",
+    /** Full postal address, e.g. "12 Rajpur Road, Dehradun, Uttarakhand 248001". */
+    address: null as string | null,
+    /** Courts with jurisdiction over disputes. */
+    jurisdiction: "Dehradun, Uttarakhand",
+    updated: "25 October 2026",
+  },
+
   /** The studio that designed & built this site — receives website inquiries. */
   webStudio: {
     name: "Amit Rawat",
@@ -57,7 +68,7 @@ export function whatsappLink(text: string) {
 }
 
 /** WhatsApp chat with the web studio (Krevia), with a prefilled message. */
-export function studioWhatsappLink(text = `Hi Amit, I saw your work on ${site.url.replace(/^https?:\/\//, "")} and I'd like a website.`) {
+export function studioWhatsappLink(text = `Hi Amit, I saw your work on ${site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} and I'd like a website.`) {
   return `https://wa.me/${site.webStudio.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 

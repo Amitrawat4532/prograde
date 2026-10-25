@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { courses, getCourse } from "@/lib/content";
 import { formatPrice, site } from "@/lib/site";
-import { BuyButton } from "@/components/products/BuyButton";
+import { AddToCartButton, BuyButton } from "@/components/products/BuyButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 export function generateStaticParams() {
@@ -69,7 +69,8 @@ async function CourseDetail({ params }: { params: PageProps<"/courses/[slug]">["
                 <div><dt className="text-muted">Format</dt><dd className="mt-1 text-ink">{c.format}</dd></div>
               </dl>
               <div className="mt-6">
-                <BuyButton item={`Prograde ${c.title} course`} price={c.price} checkoutUrl={c.checkoutUrl} kind="course" label="Enroll now" className="btn btn-amber h-14! w-full justify-center" />
+                <BuyButton productId={c.slug} label="Enroll now" className="btn btn-amber h-14! w-full justify-center" />
+                <AddToCartButton productId={c.slug} className="btn mt-2 h-12! w-full justify-center" />
               </div>
             </div>
           </div>

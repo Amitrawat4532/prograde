@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { lockScroll } from "@/lib/scroll";
-import { InquiryForm } from "./InquiryForm";
-import type { InquiryKind } from "@/app/actions";
+import { InquiryForm, type InquiryKind } from "./InquiryForm";
 
 type Props = {
   /** Trigger button content */
@@ -13,9 +12,7 @@ type Props = {
   title: string;
   intro?: ReactNode;
   kind: InquiryKind;
-  variant?: "order" | "booking" | "website";
-  item?: string;
-  price?: string;
+  variant?: "booking" | "website";
   submitLabel: string;
 };
 
@@ -36,6 +33,12 @@ export function ActionDialog({ label, className = "btn", cursor, title, intro, .
     };
   }, [open]);
 
+  // Reset state directly — don't depend on the async `close` event alone.
+  const dismiss = () => {
+    ref.current?.close();
+    setOpen(false);
+  };
+
   return (
     <>
       <button type="button" className={className} data-cursor={cursor} onClick={() => setOpen(true)} aria-haspopup="dialog">
@@ -46,7 +49,7 @@ export function ActionDialog({ label, className = "btn", cursor, title, intro, .
           ref={ref}
           onClose={() => setOpen(false)}
           onClick={(e) => {
-            if (e.target === e.currentTarget) ref.current?.close();
+            if (e.target === e.currentTarget) dismiss();
           }}
           aria-labelledby="dialog-title"
           className="m-0 ml-auto h-full max-h-none w-full max-w-xl overflow-y-auto border-l border-line bg-[#0a0a09] p-0 text-ink backdrop:bg-black/70 open:animate-[sheet_0.7s_var(--ease-out)]"
@@ -56,8 +59,8 @@ export function ActionDialog({ label, className = "btn", cursor, title, intro, .
               <p className="meta text-muted">
                 <span className="rec mr-2 align-middle" aria-hidden /> {form.kind === "website" ? "New project" : "Request"}
               </p>
-              <button type="button" onClick={() => ref.current?.close()} className="meta link-u text-ink-2 hover:text-ink">
-                Close ✕
+              <button type="button" onClick={dismiss} className="btn-close">
+                Close <span aria-hidden>✕</span>
               </button>
             </div>
             <h2 id="dialog-title" className="display text-[clamp(2.2rem,6vw,3.6rem)]">

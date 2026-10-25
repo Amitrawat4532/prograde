@@ -6,6 +6,8 @@ import { MotionProvider } from "@/components/animations/MotionProvider";
 import { Footer } from "@/components/sections/Footer";
 import { InlineScript } from "@/components/ui/InlineScript";
 import { FilmPlayer } from "@/components/ui/FilmPlayer";
+import { AuthProvider } from "@/components/auth/AuthProvider";
+import { CommerceProvider } from "@/components/products/Commerce";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -75,9 +77,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <AuthProvider>
+          <CommerceProvider>
+            <Nav />
+            <main id="main">{children}</main>
+            <Footer />
+          </CommerceProvider>
+        </AuthProvider>
         <div className="grain-wrap" aria-hidden>
           <div className="grain" />
         </div>

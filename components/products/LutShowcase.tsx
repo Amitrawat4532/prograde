@@ -5,7 +5,7 @@ import { useState } from "react";
 import { lutPacks } from "@/lib/content";
 import { formatPrice } from "@/lib/site";
 import { BeforeAfter } from "./BeforeAfter";
-import { BuyButton } from "./BuyButton";
+import { AddToCartButton, BuyButton } from "./BuyButton";
 import { LutCube } from "./LutCube";
 import { lutSelection } from "@/lib/lutSelection";
 
@@ -70,12 +70,13 @@ export function LutShowcase() {
               </s>
             )}
           </p>
-          <div className="flex gap-2">
-            <BuyButton item={`Prograde ${pack.name} LUT pack`} price={pack.price} checkoutUrl={pack.checkoutUrl} label="Buy" className="btn btn-amber px-5!" />
-            <Link href={`/luts/${pack.slug}`} className="btn hidden! px-5! sm:inline-flex!" data-cursor="View">
-              Details
-            </Link>
+          <div className="flex flex-wrap gap-2">
+            <AddToCartButton productId={pack.slug} className="btn px-4!" />
+            <BuyButton productId={pack.slug} label="Buy now" className="btn btn-amber px-4!" />
           </div>
+          <Link href={`/luts/${pack.slug}`} className="meta link-u hidden text-muted lg:inline" data-cursor="View">
+            Pack details →
+          </Link>
         </div>
       </div>
     </div>

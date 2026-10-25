@@ -307,8 +307,6 @@ export type LutPack = {
   software: string[];
   cameras: string[];
   formats: string[];
-  /** Hosted checkout (Razorpay / Gumroad / Lemon Squeezy…). Null → order request flow. */
-  checkoutUrl: string | null;
 };
 
 const SOFTWARE = ["DaVinci Resolve", "Premiere Pro", "Final Cut Pro", "After Effects", "CapCut (desktop)", "LumaFusion"];
@@ -341,7 +339,6 @@ export const lutPacks: LutPack[] = [
     software: SOFTWARE,
     cameras: CAMERAS,
     formats: FORMATS,
-    checkoutUrl: null,
   },
   {
     slug: "monsoon-noir",
@@ -368,7 +365,6 @@ export const lutPacks: LutPack[] = [
     software: SOFTWARE,
     cameras: CAMERAS,
     formats: FORMATS,
-    checkoutUrl: null,
   },
   {
     slug: "amber-reel",
@@ -395,7 +391,6 @@ export const lutPacks: LutPack[] = [
     software: SOFTWARE,
     cameras: CAMERAS,
     formats: FORMATS,
-    checkoutUrl: null,
   },
   {
     slug: "storyreel",
@@ -422,7 +417,6 @@ export const lutPacks: LutPack[] = [
     software: SOFTWARE,
     cameras: CAMERAS,
     formats: FORMATS,
-    checkoutUrl: null,
   },
 ];
 
@@ -432,7 +426,6 @@ export const lutBundle = {
   count: lutPacks.reduce((n, p) => n + p.count, 0),
   price: 2499,
   compareAt: lutPacks.reduce((n, p) => n + (p.compareAt ?? p.price), 0),
-  checkoutUrl: null as string | null,
 };
 
 export const getLutPack = (slug: string) => lutPacks.find((p) => p.slug === slug);
@@ -473,7 +466,6 @@ export type Course = {
   outcomes: string[];
   modules: { title: string; lessons: string[] }[];
   format: string;
-  checkoutUrl: string | null;
 };
 
 export const courses: Course[] = [
@@ -502,7 +494,6 @@ export const courses: Course[] = [
       { title: "Delivery", lessons: ["Matching a sequence", "Export for Instagram & YouTube", "Client review workflow"] },
     ],
     format: "Live sessions + lifetime recordings",
-    checkoutUrl: null,
   },
   {
     slug: "cinematography-masterclass",
@@ -529,7 +520,6 @@ export const courses: Course[] = [
       { title: "On set", lessons: ["Working with directors", "Music-video workflow", "Brand shoot workflow"] },
     ],
     format: "On-demand video + project feedback",
-    checkoutUrl: null,
   },
   {
     slug: "lighting-for-cinema",
@@ -554,7 +544,6 @@ export const courses: Course[] = [
       { title: "Locations", lessons: ["Daylight interiors", "Night exteriors", "Practicals & haze"] },
     ],
     format: "On-demand video",
-    checkoutUrl: null,
   },
   {
     slug: "visual-storytelling",
@@ -579,7 +568,6 @@ export const courses: Course[] = [
       { title: "Rhythm", lessons: ["Editing for pace", "Reels vs long form"] },
     ],
     format: "On-demand video",
-    checkoutUrl: null,
   },
 ];
 

@@ -318,6 +318,32 @@ body {
 .btn-amber::before {
   background: var(--ink);
 }
+/* Dialog close: clearly visible, 44px tap target */
+.btn-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgb(5 5 5 / 0.6);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.btn-close:hover,
+.btn-close:focus-visible {
+  background: var(--ink);
+  color: var(--black);
+  border-color: var(--ink);
+}
+
 .btn .arrow {
   transition: transform 0.5s var(--ease-out);
 }
@@ -544,6 +570,36 @@ dialog::backdrop {
 .cursor[data-state="label"] .cursor-label {
   opacity: 1;
   transition-delay: 0.1s;
+}
+
+/* Always visible: inverts against whatever is under it (light text, white
+   buttons, amber CTAs). The filled "label" state stays normal, with an edge. */
+.cursor {
+  mix-blend-mode: difference;
+}
+.cursor[data-state="label"] {
+  mix-blend-mode: normal;
+}
+.cursor[data-state="label"]::before {
+  box-shadow: 0 0 0 1px rgb(5 5 5 / 0.55);
+}
+
+/* Modals (sign-in, cart, forms, film player) live in the browser's top layer,
+   above the custom cursor — and Razorpay/YouTube are iframes. While any of them
+   is open, hand back the real system cursor so nothing is ever invisible. */
+html.has-cursor:has(dialog[open]),
+html.has-cursor:has(dialog[open]) *,
+html.has-cursor[data-paused="true"],
+html.has-cursor[data-paused="true"] * {
+  cursor: auto !important;
+}
+html.has-cursor:has(dialog[open]) :is(a, button, [role="button"], [role="tab"], label, summary, select),
+html.has-cursor[data-paused="true"] :is(a, button, [role="button"], [role="tab"], label, summary, select) {
+  cursor: pointer !important;
+}
+html:has(dialog[open]) .cursor,
+html[data-paused="true"] .cursor {
+  opacity: 0 !important;
 }
 
 /* ================================================================== */

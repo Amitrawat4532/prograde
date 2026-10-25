@@ -8,6 +8,25 @@ import { setSitePaused } from "@/lib/pause";
 type Film = { id: string; title: string; poster?: string };
 
 const EVENT = "play-film";
+const CLAIM = "claim-playback";
+const PLAYER = "film-player";
+
+/**
+ * Only one film plays at a time: a player announces itself when it starts and
+ * every other player stops on hearing it.
+ */
+export function claimPlayback(owner: string) {
+  window.dispatchEvent(new CustomEvent<string>(CLAIM, { detail: owner }));
+}
+
+/** Calls `stop` whenever a different player starts. */
+export function onOtherPlayback(owner: string, stop: () => void) {
+  const on = (e: Event) => {
+    if ((e as CustomEvent<string>).detail !== owner) stop();
+  };
+  window.addEventListener(CLAIM, on);
+  return () => window.removeEventListener(CLAIM, on);
+}
 
 /**
  * Open connections to YouTube while the visitor is still reaching for the
@@ -53,21 +72,33 @@ export function FilmPlayer() {
   useEffect(() => {
     const d = ref.current;
     if (!d || !film) return;
-    setSitePaused(true);
+    claimPlayback(PLAYER);
+    setSitePaused(PLAYER, true);
     if (!d.open) d.showModal();
     lockScroll(true);
+    const off = onOtherPlayback(PLAYER, () => {
+      d.close();
+      setFilm(null);
+    });
     return () => {
+      off();
       lockScroll(false);
-      setSitePaused(false);
+      setSitePaused(PLAYER, false);
     };
   }, [film]);
+
+  // Reset state directly — don't depend on the async `close` event alone.
+  const dismiss = () => {
+    ref.current?.close();
+    setFilm(null);
+  };
 
   return (
     <dialog
       ref={ref}
       onClose={() => setFilm(null)}
       onClick={(e) => {
-        if (e.target === e.currentTarget) ref.current?.close();
+        if (e.target === e.currentTarget) dismiss();
       }}
       aria-label={film ? `Playing ${film.title}` : "Film player"}
       className="m-auto h-full max-h-none w-full max-w-none bg-black p-0 text-ink backdrop:bg-black"
@@ -78,8 +109,8 @@ export function FilmPlayer() {
             <p className="meta truncate text-ink-2">
               <span className="rec mr-2 align-middle" aria-hidden /> {film.title}
             </p>
-            <button type="button" onClick={() => ref.current?.close()} className="meta h-11 shrink-0 px-2 text-ink" autoFocus>
-              Close ✕
+            <button type="button" onClick={dismiss} className="btn-close shrink-0" autoFocus>
+              Close <span aria-hidden>✕</span>
             </button>
           </div>
           <div className="relative mx-auto aspect-video w-full max-w-6xl overflow-hidden bg-panel">

@@ -3,7 +3,7 @@ import { lutBundle, lutPacks } from "@/lib/content";
 import { formatPrice } from "@/lib/site";
 import { RevealText } from "@/components/animations/RevealText";
 import { BeforeAfter } from "@/components/products/BeforeAfter";
-import { BuyButton } from "@/components/products/BuyButton";
+import { AddToCartButton, BuyButton } from "@/components/products/BuyButton";
 import { LutShowcase } from "@/components/products/LutShowcase";
 import { Rail } from "@/components/ui/Rail";
 
@@ -63,10 +63,8 @@ export function LutStore() {
                   {p.compareAt && <s className="meta text-muted">{formatPrice(p.compareAt)}</s>}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <BuyButton item={`Prograde ${p.name} LUT pack`} price={p.price} checkoutUrl={p.checkoutUrl} label="Buy" className="btn btn-solid h-11! justify-center px-3!" />
-                  <Link href={`/luts/${p.slug}`} className="btn h-11! justify-center px-3!" data-cursor="View">
-                    Details
-                  </Link>
+                  <AddToCartButton productId={p.slug} className="btn h-11! justify-center px-2!" />
+                  <BuyButton productId={p.slug} label="Buy" className="btn btn-solid h-11! justify-center px-2!" />
                 </div>
               </li>
             ))}
@@ -88,7 +86,10 @@ export function LutStore() {
               </span>
             </p>
           </div>
-          <BuyButton item={lutBundle.name} price={lutBundle.price} checkoutUrl={lutBundle.checkoutUrl} label="Buy the bundle" className="btn btn-amber justify-center" />
+          <div className="flex flex-wrap gap-2">
+            <AddToCartButton productId={lutBundle.slug} className="btn justify-center" />
+            <BuyButton productId={lutBundle.slug} label="Buy the bundle" className="btn btn-amber justify-center" />
+          </div>
         </div>
 
         <p className="meta mt-8 leading-loose text-muted">

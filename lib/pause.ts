@@ -5,12 +5,17 @@ import { useState, useSyncExternalStore } from "react";
 /**
  * Site-wide "pause": while a film is playing, every WebGL canvas stops
  * rendering and CSS loops freeze (html[data-paused]), so the YouTube player
- * gets the whole CPU/GPU.
+ * gets the whole CPU/GPU. Each caller holds the pause under its own key, so one
+ * player closing can't un-pause the site while another is still open.
  */
 let paused = false;
+const holders = new Set<string>();
 const listeners = new Set<() => void>();
 
-export function setSitePaused(next: boolean) {
+export function setSitePaused(key: string, hold: boolean) {
+  if (hold) holders.add(key);
+  else holders.delete(key);
+  const next = holders.size > 0;
   if (next === paused) return;
   paused = next;
   if (next) document.documentElement.dataset.paused = "true";

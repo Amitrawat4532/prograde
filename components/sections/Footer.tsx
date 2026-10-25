@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { legalLinks } from "@/components/legal/LegalPage";
 
 /** End credits — the film fades back to black. */
 export function Footer() {
@@ -55,7 +56,19 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-[1600px] items-end justify-between gap-6 md:mt-24">
+      <nav aria-label="Policies" className="mx-auto mt-12 max-w-[1600px]">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
+          {legalLinks.map((l) => (
+            <li key={l.href}>
+              <Link className="link-u hover:text-ink" href={l.href}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mx-auto mt-10 flex max-w-[1600px] items-end justify-between gap-6 md:mt-24">
         <p aria-hidden className="serif select-none text-[clamp(4rem,16vw,15rem)] italic leading-[0.8] text-ink/10">
           Fin.
         </p>
