@@ -31,7 +31,10 @@ export function hasWebGL() {
   if (webglSupport !== null) return webglSupport;
   try {
     const c = document.createElement("canvas");
-    webglSupport = !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    webglSupport = !!gl;
+    // Release the probe context right away — browsers cap live contexts.
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
     webglSupport = false;
   }

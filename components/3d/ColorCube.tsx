@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { lutPacks } from "@/lib/content";
 import { makeGrader } from "@/lib/grading";
 import { lutSelection } from "@/lib/lutSelection";
+import { useContextRecovery } from "@/lib/pause";
 
 /**
  * A real 3D LUT, visualised. An N×N×N lattice of RGB colours sits at its own
@@ -189,12 +190,15 @@ function Cube({ lite, active }: { lite: boolean; active: boolean }) {
 }
 
 export default function ColorCube({ lite, active }: { lite: boolean; active: boolean }) {
+  const { key, onCreated } = useContextRecovery();
   return (
     <Canvas
+      key={key}
+      onCreated={onCreated}
       frameloop={active ? "always" : "never"}
       dpr={lite ? 1 : [1, 1.5]}
       camera={{ fov: 32, position: [0, 0, 6.4] }}
-      gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !lite, alpha: true }}
       style={{ touchAction: "pan-y" }}
     >
       <Cube lite={lite} active={active} />

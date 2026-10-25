@@ -47,7 +47,7 @@ export function ProjectCard({ project: p, index, sizes, aspect = "aspect-[4/5]",
           <p className="serif mt-1.5 text-lg italic text-ink-2">{p.artist}</p>
           <div className="mt-4 flex items-center justify-between gap-3">
             <span className="meta border border-line-strong px-2 py-1 text-[0.6rem]! text-ink">{p.role}</span>
-            <PlayFilmButton id={p.youtubeId} title={`${p.title} — ${p.artist}`} label="" className="relative z-10" />
+            <PlayFilmButton id={p.youtubeId} title={`${p.title} — ${p.artist}`} poster={p.stills[1].src} label="" className="relative z-10" />
           </div>
         </div>
       </div>

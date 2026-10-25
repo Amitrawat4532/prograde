@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { lutPacks } from "@/lib/content";
 import { useInView, useTier } from "@/lib/hooks";
 import { lutSelection } from "@/lib/lutSelection";
+import { useSitePaused } from "@/lib/pause";
 
 const ColorCube = dynamic(() => import("@/components/3d/ColorCube"), { ssr: false });
 
@@ -19,7 +20,9 @@ export function LutCube({ className = "" }: { className?: string }) {
 function CubeFigure({ lite, className }: { lite: boolean; className: string }) {
   const ref = useRef<HTMLElement>(null);
   const near = useInView(ref, "50% 0px", true); // mount the canvas half a screen early
-  const active = useInView(ref, "0px"); // render only while visible
+  const visible = useInView(ref, "0px"); // render only while visible
+  const paused = useSitePaused();
+  const active = visible && !paused;
   const [pack, setPack] = useState(lutSelection.get());
   useEffect(() => lutSelection.subscribe(setPack), []);
 

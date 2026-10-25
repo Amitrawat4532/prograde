@@ -408,6 +408,15 @@ body {
   width: max-content;
   animation: marquee var(--dur, 40s) linear infinite;
 }
+/* A film is playing: freeze every decorative loop */
+html[data-paused="true"] .grain,
+html[data-paused="true"] .reel-frame,
+html[data-paused="true"] .marquee,
+html[data-paused="true"] .leak,
+html[data-paused="true"] .rec {
+  animation-play-state: paused;
+}
+
 [data-paused="true"] .marquee,
 [data-paused="true"] .leak {
   animation-play-state: paused;

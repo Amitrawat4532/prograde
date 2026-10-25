@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Lens, type LensControls } from "./Lens";
 import { StudioLight } from "./StudioLight";
 import { journeyStage, easeInOut, range } from "@/lib/stage";
+import { useContextRecovery } from "@/lib/pause";
 
 const { lerp, damp } = THREE.MathUtils;
 
@@ -81,12 +82,15 @@ function Journey({ lite }: { lite: boolean }) {
 }
 
 export default function LensJourneyCanvas({ active, lite }: { active: boolean; lite: boolean }) {
+  const { key, onCreated } = useContextRecovery();
   return (
     <Canvas
+      key={key}
+      onCreated={onCreated}
       frameloop={active ? "always" : "never"}
       dpr={lite ? 1 : [1, 1.6]}
       camera={{ fov: 32, position: [0, 0.6, 17], near: 0.01, far: 60 }}
-      gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !lite, alpha: true }}
       aria-hidden
     >
       <StudioLight resolution={lite ? 128 : 256} />

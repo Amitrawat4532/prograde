@@ -1,23 +1,41 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { embedUrl, warmYouTube } from "./FilmPlayer";
+import { setSitePaused } from "@/lib/pause";
 
 /** Poster first; the YouTube iframe (and its ~1MB of JS) loads only on click. */
 export function LiteYouTube({ id, title, poster }: { id: string; title: string; poster: string }) {
   const [play, setPlay] = useState(false);
+  // While the film plays inline, pause the site's render loops; resume on leave.
+  useEffect(() => {
+    if (!play) return;
+    setSitePaused(true);
+    return () => setSitePaused(false);
+  }, [play]);
   return (
     <div className="frame-marks relative aspect-video overflow-hidden bg-panel">
       {play ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+          src={embedUrl(id)}
+          loading="eager"
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           className="absolute inset-0 h-full w-full"
         />
       ) : (
-        <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0" data-cursor="Play" aria-label={`Play ${title}`}>
+        <button
+          type="button"
+          onClick={() => setPlay(true)}
+          onPointerEnter={warmYouTube}
+          onTouchStart={warmYouTube}
+          onFocus={warmYouTube}
+          className="group absolute inset-0"
+          data-cursor="Play"
+          aria-label={`Play ${title}`}
+        >
           <Image
             src={poster}
             alt=""

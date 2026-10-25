@@ -6,6 +6,7 @@ import { getImageProps } from "next/image";
 import * as THREE from "three";
 import type { Still } from "@/lib/content";
 import { heroStage } from "@/lib/stage";
+import { useContextRecovery, useSitePaused } from "@/lib/pause";
 
 /**
  * The hero "cinema screen": one full-screen quad, one shader. Every effect —
@@ -84,16 +85,21 @@ const fragment = /* glsl */ `
     float bias = (1.0 - uIntro) * 5.0; // focus pull via mip bias
 
     // film-burn transition between frames
-    float n = fbm(vUv * 2.6 + uTime * 0.05);
-    float edge = uMix * 1.35 - 0.15;
-    float m = smoothstep(edge - 0.12, edge + 0.12, n + vUv.x * 0.25 - 0.12);
-    float burn = (1.0 - abs(m * 2.0 - 1.0)) * sin(uMix * 3.14159);
-    vec2 warp = (vec2(n) - 0.5) * 0.05 * sin(uMix * 3.14159);
-
-    vec3 a = sampleRGB(uA, cover(uv + warp, uResA, uFocusA, push), dir, ca, bias);
-    vec3 b = sampleRGB(uB, cover(uv - warp, uResB, uFocusB, push), dir, ca, bias);
-    vec3 col = mix(b, a, m);
-    col += vec3(1.0, 0.62, 0.28) * burn * 0.55; // tungsten light-leak along the burn edge
+    vec3 col;
+    if (uMix <= 0.0) {
+      // Between transitions (most of the time): one frame, no noise maths.
+      col = sampleRGB(uA, cover(uv, uResA, uFocusA, push), dir, ca, bias);
+    } else {
+      float n = fbm(vUv * 2.6 + uTime * 0.05);
+      float edge = uMix * 1.35 - 0.15;
+      float m = smoothstep(edge - 0.12, edge + 0.12, n + vUv.x * 0.25 - 0.12);
+      float burn = (1.0 - abs(m * 2.0 - 1.0)) * sin(uMix * 3.14159);
+      vec2 warp = (vec2(n) - 0.5) * 0.05 * sin(uMix * 3.14159);
+      vec3 a = sampleRGB(uA, cover(uv + warp, uResA, uFocusA, push), dir, ca, bias);
+      vec3 b = sampleRGB(uB, cover(uv - warp, uResB, uFocusB, push), dir, ca, bias);
+      col = mix(b, a, m);
+      col += vec3(1.0, 0.62, 0.28) * burn * 0.55; // tungsten light-leak along the burn edge
+    }
 
     // lens vignette
     col *= mix(1.0, smoothstep(0.95, 0.25, r * 1.25), 0.55);
@@ -225,7 +231,9 @@ export default function HeroScreen(props: { frames: Still[]; active: boolean; li
   // If the shader fails to compile on some GPU, never reveal the canvas —
   // the plain image underneath stays on screen.
   const failed = useRef(false);
-  return <HeroCanvas {...props} failed={failed} />;
+  const paused = useSitePaused();
+  const { key, onCreated } = useContextRecovery();
+  return <HeroCanvas key={key} {...props} active={props.active && !paused} failed={failed} onLost={onCreated} />;
 }
 
 function HeroCanvas({
@@ -234,25 +242,28 @@ function HeroCanvas({
   lite,
   onReady,
   failed,
+  onLost,
 }: {
   frames: Still[];
   active: boolean;
   lite: boolean;
   onReady: () => void;
   failed: { current: boolean };
+  onLost: ReturnType<typeof useContextRecovery>["onCreated"];
 }) {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
       dpr={lite ? [1, 1.25] : [1, 1.5]}
-      gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false, depth: false }}
+      gl={{ antialias: false, alpha: false, stencil: false, depth: false }}
       orthographic
       camera={{ position: [0, 0, 1] }}
       aria-hidden
-      onCreated={({ gl }) => {
-        gl.debug.onShaderError = () => {
+      onCreated={(state) => {
+        state.gl.debug.onShaderError = () => {
           failed.current = true;
         };
+        onLost(state);
       }}
     >
       <Screen frames={frames} onReady={onReady} failed={failed} />

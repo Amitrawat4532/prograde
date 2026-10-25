@@ -10,7 +10,7 @@ import { heroStage } from "@/lib/stage";
 import { heroReel, projects } from "@/lib/content";
 import { site } from "@/lib/site";
 import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
-import { playFilm } from "@/components/ui/FilmPlayer";
+import { playFilm, warmYouTube } from "@/components/ui/FilmPlayer";
 
 const HeroScreen = dynamic(() => import("@/components/3d/HeroScreen"), { ssr: false });
 
@@ -190,7 +190,10 @@ export function Hero() {
           <button
             type="button"
             data-hero-fade
-            onClick={() => playFilm({ id: latest.youtubeId, title: `${latest.title} — ${latest.artist}` })}
+            onClick={() => playFilm({ id: latest.youtubeId, title: `${latest.title} — ${latest.artist}`, poster: latest.stills[1].src })}
+            onPointerEnter={warmYouTube}
+            onTouchStart={warmYouTube}
+            onFocus={warmYouTube}
             className="group flex w-full items-center gap-3 border border-line-strong bg-black/45 py-1.5 pl-1.5 pr-4 text-left"
             data-cursor="Play"
           >

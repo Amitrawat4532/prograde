@@ -1,27 +1,51 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preconnect } from "react-dom";
 import { lockScroll } from "@/lib/scroll";
+import { setSitePaused } from "@/lib/pause";
 
-type Film = { id: string; title: string };
+type Film = { id: string; title: string; poster?: string };
 
 const EVENT = "play-film";
 
+/**
+ * Open connections to YouTube while the visitor is still reaching for the
+ * button (hover / touch / focus), so the player starts in ~1s instead of
+ * negotiating DNS + TLS with four hosts after the click.
+ */
+export function warmYouTube() {
+  preconnect("https://www.youtube-nocookie.com");
+  preconnect("https://www.youtube.com");
+  preconnect("https://i.ytimg.com");
+  preconnect("https://www.google.com");
+}
+
 /** Opens the shared player from anywhere. */
 export function playFilm(film: Film) {
+  warmYouTube();
   window.dispatchEvent(new CustomEvent<Film>(EVENT, { detail: film }));
 }
 
+/** The embed URL used everywhere a film plays. */
+export const embedUrl = (id: string) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+
 /**
- * One player for the whole site, mounted once in the layout. YouTube's iframe
- * (and its ~1MB of JS) is only created when a film is opened.
+ * One player for the whole site, mounted once in the layout. While it's open
+ * every WebGL canvas and CSS loop on the page is paused, so the YouTube player
+ * gets the whole machine (it used to fight three render loops — the "hang").
  */
 export function FilmPlayer() {
   const ref = useRef<HTMLDialogElement>(null);
   const [film, setFilm] = useState<Film | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const onPlay = (e: Event) => setFilm((e as CustomEvent<Film>).detail);
+    const onPlay = (e: Event) => {
+      setLoaded(false);
+      setFilm((e as CustomEvent<Film>).detail);
+    };
     window.addEventListener(EVENT, onPlay);
     return () => window.removeEventListener(EVENT, onPlay);
   }, []);
@@ -29,9 +53,13 @@ export function FilmPlayer() {
   useEffect(() => {
     const d = ref.current;
     if (!d || !film) return;
+    setSitePaused(true);
     if (!d.open) d.showModal();
     lockScroll(true);
-    return () => lockScroll(false);
+    return () => {
+      lockScroll(false);
+      setSitePaused(false);
+    };
   }, [film]);
 
   return (
@@ -42,7 +70,7 @@ export function FilmPlayer() {
         if (e.target === e.currentTarget) ref.current?.close();
       }}
       aria-label={film ? `Playing ${film.title}` : "Film player"}
-      className="m-auto h-full max-h-none w-full max-w-none bg-black/95 p-0 text-ink backdrop:bg-black/80"
+      className="m-auto h-full max-h-none w-full max-w-none bg-black p-0 text-ink backdrop:bg-black"
     >
       {film && (
         <div className="flex h-full flex-col justify-center px-0 sm:px-[var(--gutter)]">
@@ -54,14 +82,26 @@ export function FilmPlayer() {
               Close ✕
             </button>
           </div>
-          <div className="mx-auto aspect-video w-full max-w-6xl bg-panel">
+          <div className="relative mx-auto aspect-video w-full max-w-6xl overflow-hidden bg-panel">
+            {/* Instant feedback: the film's own frame + a loader until YouTube is ready */}
+            {!loaded && (
+              <div aria-hidden className="absolute inset-0 grid place-items-center">
+                {film.poster && (
+                  // eslint-disable-next-line @next/next/no-img-element -- already-optimised URL, shown for a second
+                  <img src={film.poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+                )}
+                <span className="relative h-12 w-12 animate-spin rounded-full border-2 border-ink/25 border-t-amber" />
+              </div>
+            )}
             <iframe
               key={film.id}
-              src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+              src={embedUrl(film.id)}
               title={film.title}
+              loading="eager"
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
-              className="h-full w-full"
+              onLoad={() => setLoaded(true)}
+              className={`relative h-full w-full transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
             />
           </div>
         </div>
@@ -74,16 +114,27 @@ export function FilmPlayer() {
 export function PlayFilmButton({
   id,
   title,
+  poster,
   label = "Play film",
   className = "",
 }: {
   id: string;
   title: string;
+  poster?: string;
   label?: string;
   className?: string;
 }) {
   return (
-    <button type="button" onClick={() => playFilm({ id, title })} className={className} data-cursor="Play" aria-label={`Play ${title}`}>
+    <button
+      type="button"
+      onClick={() => playFilm({ id, title, poster })}
+      onPointerEnter={warmYouTube}
+      onTouchStart={warmYouTube}
+      onFocus={warmYouTube}
+      className={className}
+      data-cursor="Play"
+      aria-label={`Play ${title}`}
+    >
       <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/70 bg-black/40">
         <span className="ml-0.5 border-y-[6px] border-l-[10px] border-y-transparent border-l-ink" />
       </span>

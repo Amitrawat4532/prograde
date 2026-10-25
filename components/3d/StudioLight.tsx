@@ -3,7 +3,7 @@
 import { Environment, Lightformer } from "@react-three/drei";
 
 /**
- * Product-shot lighting baked into a small env map once (frames={1}).
+ * Product-shot lighting baked into a small env map (first 6 frames, then frozen).
  * No HDR download; reflections are what make the metal and glass read.
  */
 export function StudioLight({ resolution = 256 }: { resolution?: number }) {
@@ -12,7 +12,9 @@ export function StudioLight({ resolution = 256 }: { resolution?: number }) {
       <ambientLight intensity={0.15} />
       {/* soft warm key from camera side so the iris blades read */}
       <pointLight position={[0.5, 0.8, 5]} intensity={14} distance={14} decay={2} color="#ffdcb0" />
-      <Environment resolution={resolution} frames={1}>
+      {/* Captured over the first few frames, not just one: a single-frame capture
+          can race the light-formers mounting and bake a black map (lens looks "missing"). */}
+      <Environment resolution={resolution} frames={6}>
         {/* warm overhead strip */}
         <Lightformer form="rect" intensity={9} color="#ffd9a8" position={[0, 4, 1]} rotation-x={Math.PI / 2} scale={[10, 0.7, 1]} />
         {/* cool side kicker */}
