@@ -58,18 +58,32 @@ function Journey({ lite }: { lite: boolean }) {
     // Never inherit a stale value (e.g. coming back from another page) —
     // that used to start the camera inside the barrel, i.e. a black screen.
     journeyStage.progress = 0;
+    // Take the nodes once: Next keeps visited pages mounted but hidden, and
+    // React clears refs while hidden — a late ScrollTrigger refresh must not
+    // read `ref.current` then.
+    const els = {
+      stage: stage.current,
+      iris: iris.current,
+      ring: ring.current,
+      plate: plate.current,
+      graded: graded.current,
+      tag: tag.current,
+      settle: settle.current,
+    };
+    if (Object.values(els).some((el) => !el)) return;
+    const n = els as { [K in keyof typeof els]: NonNullable<(typeof els)[K]> };
+    const caps = [...captions.current];
     let isCovered = false;
     let diag = 1;
     const measure = () => {
-      const el = stage.current!;
-      diag = Math.hypot(el.clientWidth, el.clientHeight);
+      diag = Math.hypot(n.stage.clientWidth, n.stage.clientHeight);
     };
     measure();
 
     const apply = (p: number) => {
       journeyStage.progress = p;
 
-      captions.current.forEach((el, i) => {
+      caps.forEach((el, i) => {
         if (!el) return;
         const [a, b] = stages[i].at;
         const o = Math.min(range(p, a, a + 0.04), 1 - range(p, b - 0.04, b));
@@ -80,19 +94,19 @@ function Journey({ lite }: { lite: boolean }) {
       // Iris: a circle that opens from the lens centre to past the corners.
       const open = easeInOut(range(p, 0.72, 0.9));
       const r = 5 + open * 68; // % of the reference length (diag / √2)
-      iris.current!.style.clipPath = `circle(${r}% at 50% 50%)`;
-      iris.current!.style.visibility = p > 0.715 ? "visible" : "hidden";
+      n.iris.style.clipPath = `circle(${r}% at 50% 50%)`;
+      n.iris.style.visibility = p > 0.715 ? "visible" : "hidden";
       // Warm edge riding the iris, fading as it reaches the frame edges.
       const ringPx = (2 * r * diag) / (100 * Math.SQRT2);
-      ring.current!.style.transform = `translate(-50%, -50%) scale(${ringPx / 1000})`;
-      ring.current!.style.opacity = String(p > 0.715 ? (1 - open) * 0.9 : 0);
+      n.ring.style.transform = `translate(-50%, -50%) scale(${ringPx / 1000})`;
+      n.ring.style.opacity = String(p > 0.715 ? (1 - open) * 0.9 : 0);
       // The plate drifts back as it opens — a push through the glass.
-      plate.current!.style.transform = `scale(${1.3 - 0.3 * easeInOut(range(p, 0.72, 0.97))})`;
+      n.plate.style.transform = `scale(${1.3 - 0.3 * easeInOut(range(p, 0.72, 0.97))})`;
       // LOG → graded.
-      graded.current!.style.opacity = String(easeInOut(range(p, 0.83, 0.94)));
-      tag.current!.style.opacity = String(range(p, 0.9, 0.95));
+      n.graded.style.opacity = String(easeInOut(range(p, 0.83, 0.94)));
+      n.tag.style.opacity = String(range(p, 0.9, 0.95));
       // Settle into the LUT store's top colour for a seamless hand-off.
-      settle.current!.style.opacity = String(range(p, 0.95, 1) * 0.92);
+      n.settle.style.opacity = String(range(p, 0.95, 1) * 0.92);
 
       const nextCovered = p > 0.92;
       if (nextCovered !== isCovered) {
