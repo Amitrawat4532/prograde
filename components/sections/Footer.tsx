@@ -41,11 +41,15 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="eyebrow mb-4">Site</p>
+          <p className="eyebrow mb-4">Website by</p>
           <p className="text-sm text-ink-2">
-            {site.webStudio.label} by{" "}
-            <Link className="link-u text-ink" href="/#build">
-              {site.webStudio.name}
+            <a className="link-u text-ink" href={site.webStudio.url} target="_blank" rel="noopener">
+              {site.webStudio.name} · {site.webStudio.studio} ↗
+            </a>
+          </p>
+          <p className="mt-2 text-sm">
+            <Link className="link-u text-amber" href="/#build">
+              Want one like this?
             </Link>
           </p>
         </div>

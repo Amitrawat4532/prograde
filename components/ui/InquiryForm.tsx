@@ -2,7 +2,7 @@
 
 import { useActionState, useId, useState } from "react";
 import { sendInquiry, type InquiryKind, type InquiryState } from "@/app/actions";
-import { site, whatsappLink } from "@/lib/site";
+import { site, studioWhatsappLink, whatsappLink } from "@/lib/site";
 
 type Props = {
   kind: InquiryKind;
@@ -54,7 +54,7 @@ function Fallback({ summary, kind }: { summary: string; kind: InquiryKind }) {
   const web = kind === "website";
   const email = web ? site.webStudio.email : site.contact.email;
   const ig = web ? site.webStudio.instagram : site.social.instagramDm;
-  const wa = web ? null : whatsappLink(summary);
+  const wa = web ? studioWhatsappLink(summary) : whatsappLink(summary);
 
   const copy = async () => {
     try {

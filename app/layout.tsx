@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "music video DOP",
   ],
   authors: [{ name: site.name, url: site.social.instagram }],
+  creator: `${site.webStudio.name} — ${site.webStudio.studio} (${site.webStudio.url})`,
   openGraph: {
     type: "website",
     siteName: site.brand,

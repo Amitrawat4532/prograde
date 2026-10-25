@@ -1,94 +1,111 @@
-import Image from "next/image";
-import { heroReel } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, studioWhatsappLink } from "@/lib/site";
 import { ActionDialog } from "@/components/ui/ActionDialog";
-import { ScrollTilt } from "@/components/animations/ScrollTilt";
 import { RevealText } from "@/components/animations/RevealText";
+import { PauseOffscreen } from "@/components/animations/PauseOffscreen";
 
-const capabilities = ["Premium web design", "3D & interactive", "Shopify", "WordPress", "Next.js", "Performance-first"];
+const studio = site.webStudio;
+// const studioHost = studio.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const channels = [
+  // { label: "WhatsApp", value: studio.whatsappDisplay, href: studioWhatsappLink() },
+  { label: "Email", value: studio.email, href: `mailto:${studio.email}?subject=${encodeURIComponent("Website enquiry")}` },
+  { label: "Instagram", value: studio.instagramHandle, href: studio.instagram },
+  // { label: "Website", value: studioHost, href: studio.url },
+];
 
 /**
- * The collaboration credit — framed like part of the film's credits rather
- * than an ad: this site itself is the case study.
+ * Who built this site — said plainly — and how to hire them.
+ * Same editorial layout as the Contact section: big type, channel rows, CTA stack.
  */
 export function WebCollab() {
   return (
     <section id="build" aria-labelledby="build-title" className="relative overflow-hidden bg-[#0b0b0a] px-[var(--gutter)] py-20 md:py-32">
-      <div className="mx-auto max-w-[1600px]">
-        <p className="meta mb-10 border-y border-line py-3 text-ink-2 md:mb-14">
-          06 — This site: {site.webStudio.label.toLowerCase()} by <span className="text-ink">{site.webStudio.name}</span> × {site.brand}
-        </p>
+      {/* Its own light — cool blue + tungsten — so it doesn't read as a second Contact section */}
+      <PauseOffscreen className="pointer-events-none absolute inset-0">
+        <div className="leak right-[-15%] top-[-10%] h-[65vmax] w-[65vmax] bg-[radial-gradient(circle,rgb(110_130_255/0.12),transparent_60%)]" />
+        <div className="leak bottom-[-35%] left-[-15%] h-[60vmax] w-[60vmax] bg-[radial-gradient(circle,rgb(217_164_91/0.12),transparent_60%)] [animation-delay:-7s]" />
+      </PauseOffscreen>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="eyebrow mb-4" data-reveal="fade">
-              Need a website that feels like your brand?
-            </p>
-            <RevealText
-              id="build-title"
-              lines={[
-                "Your work",
-                "deserves a",
-                <span key="b">
-                  better <span className="serif italic normal-case tracking-normal text-ink-2">digital</span>
-                </span>,
-                "experience.",
-              ]}
-              className="display text-[clamp(2.3rem,10vw,5.2rem)]"
+      <div className="relative mx-auto max-w-[1600px]">
+        {/* Unmissable credit */}
+        <a
+          href={studio.url}
+          target="_blank"
+          rel="noopener"
+          className="group mb-12 flex flex-col gap-2 border-y border-line py-5 sm:flex-row sm:items-center sm:justify-between md:mb-16"
+          data-cursor="Visit"
+        >
+          <span className="meta text-muted">06 — This website was designed &amp; developed by</span>
+          <span className="flex items-baseline gap-3 text-[clamp(1.4rem,3.4vw,2.4rem)] font-semibold uppercase leading-none tracking-[-0.03em]">
+            {studio.name}
+            <span className="serif text-[0.8em] normal-case italic tracking-normal text-amber">× {studio.studio}</span>
+            <span aria-hidden className="text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:text-ink">
+              ↗
+            </span>
+          </span>
+        </a>
+
+        <p className="eyebrow mb-6" data-reveal="fade">
+          Need a website that feels like your brand?
+        </p>
+        <RevealText
+          id="build-title"
+          lines={[
+            "Your work deserves",
+            <span key="b">
+              a better <span className="serif italic normal-case tracking-normal text-amber">digital</span>
+            </span>,
+            "experience.",
+          ]}
+          className="display text-[clamp(2.6rem,9.5vw,9rem)]"
+        />
+
+        <div className="mt-10 grid gap-10 md:mt-16 lg:grid-cols-12">
+          {/* CTAs — first on phones, right column on desktop */}
+          <div className="flex flex-col gap-3 lg:order-2 lg:col-span-4 lg:col-start-9">
+            <a href={studioWhatsappLink()} target="_blank" rel="noopener" className="btn btn-amber justify-center" data-cursor="Chat">
+              WhatsApp me ↗
+            </a>
+            <ActionDialog
+              label={
+                <>
+                  Build my website <span className="arrow" aria-hidden>→</span>
+                </>
+              }
+              className="btn w-full justify-center"
+              cursor="Let's talk"
+              kind="website"
+              variant="website"
+              title="Let’s build it"
+              intro={
+                <p>
+                  Tell me about your brand. You&rsquo;ll hear back from {studio.name} at {studio.studio} within a day.
+                </p>
+              }
+              submitLabel="Send project brief"
             />
-            <p data-reveal="fade" className="mt-6 max-w-lg text-[0.95rem] leading-relaxed text-ink-2">
-              I design and build premium, high-performance websites for creative professionals, brands and businesses —
-              like this one, made with {site.name}.
+            <a href={studio.url} target="_blank" rel="noopener" className="btn justify-center" data-cursor="Visit">
+              Visit {studio.studio} ↗
+            </a>
+            <p className="mt-1 text-sm leading-relaxed text-ink-2">
+              Premium, high-performance websites for creators, brands and businesses — Next.js, Shopify, WordPress and 3D.
+              Fastest reply on WhatsApp.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {capabilities.map((c) => (
-                <li key={c} className="meta border border-line px-2.5 py-1.5 text-[0.6rem]! text-ink-2">
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <ActionDialog
-                label={
-                  <>
-                    Build my website <span className="arrow" aria-hidden>→</span>
-                  </>
-                }
-                className="btn btn-solid w-full justify-center sm:w-auto"
-                cursor="Let's talk"
-                kind="website"
-                variant="website"
-                title="Let’s build it"
-                intro={<p>Tell me about your brand. You&rsquo;ll hear back from {site.webStudio.name} within a day.</p>}
-                submitLabel="Send project brief"
-              />
-            </div>
           </div>
 
-          {/* The case study: this site, in a browser frame */}
-          <ScrollTilt className="lg:col-span-6">
-            <figure className="overflow-hidden border border-line-strong bg-black">
-              <div className="flex items-center gap-1.5 border-b border-line px-3 py-2.5" aria-hidden>
-                <span className="h-2 w-2 rounded-full bg-[#3a3835]" />
-                <span className="h-2 w-2 rounded-full bg-[#3a3835]" />
-                <span className="h-2 w-2 rounded-full bg-[#3a3835]" />
-                <span className="meta ml-3 truncate text-[0.58rem]! text-muted">{site.url.replace(/^https?:\/\//, "")}</span>
+          {/* Direct channels */}
+          <dl className="border-t border-line lg:order-1 lg:col-span-7">
+            {channels.map((c) => (
+              <div key={c.label} className="group flex items-baseline justify-between gap-4 border-b border-line py-4 md:py-6">
+                <dt className="meta shrink-0 text-muted">{c.label}</dt>
+                <dd className="min-w-0 text-right text-[clamp(1.05rem,2.4vw,2rem)] font-medium tracking-[-0.02em]">
+                  <a href={c.href} target="_blank" rel="noopener" className="link-u break-words">
+                    {c.value} <span className="text-muted transition-colors group-hover:text-amber">↗</span>
+                  </a>
+                </dd>
               </div>
-              <div className="relative aspect-[16/10]">
-                <Image src={heroReel[0].src} alt="" fill sizes="(min-width: 1024px) 45vw, 92vw" quality={55} className="object-cover" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/40" />
-                <p aria-hidden className="absolute bottom-[8%] left-[6%] text-[clamp(1.6rem,7vw,4.6rem)] font-semibold uppercase leading-[0.85] tracking-[-0.045em]">
-                  Subodit
-                  <br />
-                  Arya
-                </p>
-              </div>
-              <figcaption className="meta flex justify-between border-t border-line px-3 py-2.5 text-[0.58rem]! text-muted">
-                <span>Case study</span>
-                <span>Next.js · Three.js · GSAP</span>
-              </figcaption>
-            </figure>
-          </ScrollTilt>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

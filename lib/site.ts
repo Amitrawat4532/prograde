@@ -35,9 +35,17 @@ export const site = {
   /** The studio that designed & built this site — receives website inquiries. */
   webStudio: {
     name: "Amit Rawat",
+    studio: "Krevia",
     label: "Design & development",
-    instagram: null as string | null,
-    email: null as string | null,
+    url: "https://krevia.kreatrs.com/",
+    instagram: "https://www.instagram.com/amitrawat4532/",
+    instagramHandle: "@amitrawat4532",
+    email: "support.krevia@gmail.com",
+    // Digits only, with country code.
+    whatsapp: "919119003684",
+    whatsappDisplay: "+91 91190 03684",
+    /** Optional screenshot of the Krevia site for the browser mockup, e.g. "/studio/krevia.jpg" in /public. */
+    preview: null as string | null,
   },
 
   currency: "INR",
@@ -46,6 +54,11 @@ export const site = {
 export function whatsappLink(text: string) {
   if (!site.contact.whatsapp) return null;
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+/** WhatsApp chat with the web studio (Krevia), with a prefilled message. */
+export function studioWhatsappLink(text = `Hi Amit, I saw your work on ${site.url.replace(/^https?:\/\//, "")} and I'd like a website.`) {
+  return `https://wa.me/${site.webStudio.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 export function formatPrice(amount: number) {
