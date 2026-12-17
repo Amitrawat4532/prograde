@@ -1,4 +1,4 @@
-import { courses, lutBundle, lutPacks, type Still } from "./content";
+import { courseMeta, courses, lutBundle, lutPacks, type Still } from "./content";
 
 /** Everything that can be bought, keyed by id (= public.products.id). Display only — the server sets real prices. */
 export type CatalogItem = {
@@ -36,15 +36,16 @@ const items: CatalogItem[] = [
     meta: `All ${lutBundle.count} LUTs`,
     includes: lutPacks.map((p) => p.slug),
   },
-  ...courses.map((c) => ({
+  // Courses without a published fee take enquiries instead of checkout.
+  ...courses.flatMap((c) => (c.price === undefined ? [] : [c])).map((c) => ({
     id: c.slug,
     name: c.title,
     kind: "course" as const,
-    price: c.price,
+    price: c.price as number,
     compareAt: c.compareAt,
     image: c.image,
     href: `/courses/${c.slug}`,
-    meta: `${c.lessons} lessons · ${c.duration}`,
+    meta: courseMeta(c),
     includes: [],
   })),
 ];

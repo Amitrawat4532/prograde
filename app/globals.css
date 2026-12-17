@@ -12,7 +12,9 @@
   --line: rgb(236 232 225 / 0.12);
   --line-strong: rgb(236 232 225 / 0.24);
   --panel: #0d0d0c;
-  --amber: #d9a45b; /* tungsten highlight */
+  --amber: #e3b04b; /* logo gold — soft tungsten highlight */
+  --gold-deep: #b8862b;
+  --gold-light: #f4d78b;
   --rec: #c4352b; /* REC dot */
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -32,6 +34,8 @@
   --color-line-strong: var(--line-strong);
   --color-panel: var(--panel);
   --color-amber: var(--amber);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-light: var(--gold-light);
   --color-rec: var(--rec);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -638,4 +642,41 @@ html[data-paused="true"] .cursor {
     opacity: 1;
     clip-path: none;
   }
+}
+
+/* ================================================================== */
+/* Logo gold — soft touches that tie every section to the emblem        */
+/* ================================================================== */
+
+/* Gold-foil text, like the wordmark in the logo */
+.gold-text {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--amber) 48%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline that fades out at both ends */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(227 176 75 / 0.55), transparent);
+}
+
+/* Warm glow behind a section edge */
+.gold-glow {
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgb(227 176 75 / 0.12), transparent 70%);
+}
+
+/* Glass card used for course phases and highlights */
+.glass-gold {
+  background: linear-gradient(160deg, rgb(227 176 75 / 0.09), rgb(236 232 225 / 0.03) 55%, rgb(236 232 225 / 0.02));
+  border: 1px solid rgb(227 176 75 / 0.22);
+  backdrop-filter: blur(6px);
+  transition:
+    border-color 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.glass-gold:hover {
+  border-color: rgb(227 176 75 / 0.55);
+  transform: translateY(-4px);
 }

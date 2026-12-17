@@ -92,31 +92,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "kaafi-hai",
-    title: "Kaafi Hai",
-    artist: "MC Deep",
-    category: "Music Video",
-    year: 2024,
-    label: "Gumnaam Kalakaar",
-    role: "Director & Editor",
-    logline: "Backlit silhouettes and last light for an independent hip-hop track.",
-    synopsis:
-      "MC Deep's track, produced by maxchris, with Aditi Gupta as the female lead. Subodit directed and edited the video — built almost entirely on backlight, flare and silhouette.",
-    youtubeId: "K5gkZJhaZas",
-    cover: f("kaafi-hai", 1, "Two silhouettes face each other against a hazy sunset in Kaafi Hai", 50),
-    stills: [
-      f("kaafi-hai", 1, "Two silhouettes against a hazy sunset", 50),
-      f("kaafi-hai", 2, "A woman in yellow lit by golden backlight", 44),
-      f("kaafi-hai", 3, "A man in a black hoodie walks beside a tree in dry grass", 46),
-    ],
-    credits: [
-      { role: "Written & Performed", name: "MC Deep" },
-      { role: "Music", name: "prod.maxchris" },
-      { role: "Female Lead", name: "Aditi Gupta" },
-      { role: "Directed & Edited", name: "Subodit Arya" },
-    ],
-  },
-  {
     slug: "thoughts",
     title: "Thoughts",
     artist: "Kunal ft. Haze",
@@ -196,32 +171,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "chitthi",
-    title: "Chitthi",
-    artist: "Jay Snehi & Navita Arya",
-    category: "Cover Song",
-    year: 2024,
-    label: "7hills music",
-    role: "DOP & Editor",
-    logline: "Monsoon roads, an umbrella and a letter that never arrives.",
-    synopsis:
-      "A cover featuring Neeraj Bhandari and Saniya Danu, with music by K9 Studio. Shot and edited by Subodit on wet monsoon roads.",
-    youtubeId: "FqeRfc6nG80",
-    cover: f("chitthi", 3, "A woman with a lilac umbrella meets a man on a wet road", 50),
-    stills: [
-      f("chitthi", 1, "A man in sunglasses dances on a road beside a woman in pink", 55),
-      f("chitthi", 2, "A man in sunglasses and a blue shirt on a tree-lined road", 50),
-      f("chitthi", 3, "A woman with a lilac umbrella on a wet road", 50),
-    ],
-    credits: [
-      { role: "Produced & Directed", name: "Navodit Arya" },
-      { role: "Editor & DOP", name: "Subodit Arya" },
-      { role: "Singers", name: "Jay Snehi, Navita Arya" },
-      { role: "Actors", name: "Neeraj Bhandari, Saniya Danu" },
-      { role: "Music & Mix", name: "K9 Studio — Vijay Pal" },
-    ],
-  },
-  {
     slug: "kakh-dheki-wholi",
     title: "Kakh Dheki Wholi",
     artist: "Gaurav Gauri",
@@ -281,11 +230,13 @@ export const heroReel: Still[] = [
   f("maya-ju-lagi-re", 3, "A woman tucks a flower behind her ear — Maya Ju Lagi Re", 58),
   f("mann-mohini", 3, "A dancer throws a blue dupatta into the wind — Mann Mohini", 60),
   f("thoughts", 3, "Kunal in front of a rolling shutter — Thoughts", 58),
-  f("kaafi-hai", 2, "A woman in golden backlight — Kaafi Hai", 44),
+  f("syali-mayali", 2, "Jyoti Arya in pink among pine trees — Syali Mayali", 54),
 ]
 
 export const media = {
-  about: f("kaafi-hai", 1, "Two silhouettes against a hazy sunset — from Kaafi Hai, directed by Subodit", 50),
+  about: f("mann-mohini", 2, "A couple in a mustard sari and denim shirt on a hillside — from Mann Mohini, shot by Subodit", 55),
+  /** Hero banner photo — swap this one line when the final photo is ready. */
+  banner: f("maya-ju-lagi-re", 3, "Priyanshi Mamgain tucks a flower behind her ear in soft daylight", 58),
 } satisfies Record<string, Still>;
 
 /* ------------------------------------------------------------------ */
@@ -349,7 +300,7 @@ export const lutPacks: LutPack[] = [
     count: 10,
     price: 749,
     compareAt: 1499,
-    image: f("chitthi", 3, "A woman with an umbrella on a wet monsoon road from Chitthi", 50),
+    image: f("thoughts", 1, "A man stands on a road lined with bamboo — from Thoughts", 55),
     grade: {
       exposure: 0.98,
       contrast: 1.22,
@@ -375,7 +326,7 @@ export const lutPacks: LutPack[] = [
     count: 15,
     price: 899,
     compareAt: 1799,
-    image: f("kaafi-hai", 2, "A woman in golden backlight from Kaafi Hai", 44),
+    image: f("kakh-dheki-wholi", 3, "A woman in a patterned shawl in a field — from Kakh Dheki Wholi", 44),
     grade: {
       exposure: 1.03,
       contrast: 1.06,
@@ -452,23 +403,92 @@ export const lutInstallSteps: Record<string, string[]> = {
 /* Courses                                                              */
 /* ------------------------------------------------------------------ */
 
+/** One stage of a structured course — rendered as a card on the course timeline. */
+export type Phase = {
+  title: string;
+  /** "2 days", "1 week" … */
+  duration: string;
+  /** Where it sits on the calendar, e.g. "Week 1". */
+  week: string;
+  icon: "camera" | "gimbal" | "shoot" | "edit";
+  items: string[];
+};
+
 export type Course = {
   slug: string;
   title: string;
   kicker: string;
   description: string;
-  lessons: number;
+  /** Recorded-lesson count. Omit for structured, phase-based courses. */
+  lessons?: number;
   duration: string;
   level: string;
-  price: number;
+  /** Omit while the fee is not published — the course then takes enquiries instead of checkout. */
+  price?: number;
   compareAt?: number;
   image: Still;
   outcomes: string[];
   modules: { title: string; lessons: string[] }[];
+  /** Phase-by-phase plan; shown as a timeline. */
+  phases?: Phase[];
   format: string;
 };
 
+/** "24 lessons · 9 hrs" or "4 phases · 4 weeks" — the one-line summary used on cards. */
+export const courseMeta = (c: Course) =>
+  c.lessons ? `${c.lessons} lessons · ${c.duration}` : `${c.phases?.length ?? 0} phases · ${c.duration}`;
+
+const academyPhases: Phase[] = [
+  {
+    title: "Camera Settings",
+    duration: "2 days",
+    week: "Week 1",
+    icon: "camera",
+    items: ["Manual mode", "Exposure triangle (ISO, aperture, shutter)", "Lens selection", "Focus control", "Setting up profiles"],
+  },
+  {
+    title: "Gimbal & Movement",
+    duration: "1 week",
+    week: "Week 2",
+    icon: "gimbal",
+    items: ["Stabilizer basics & balancing", "Dynamic camera moves (pan, tilt, orbit)", "Tracking shots", "Smooth transitions", "Movement aesthetics"],
+  },
+  {
+    title: "Live Model Shoot",
+    duration: "2 days",
+    week: "Week 3",
+    icon: "shoot",
+    items: ["Set protocol & directing talent", "Lighting techniques on location", "Executing shots", "Working with crew", "Scene breakdown"],
+  },
+  {
+    title: "Editing & Colour Grading",
+    duration: "2 weeks",
+    week: "Week 4",
+    icon: "edit",
+    items: ["Importing & organising media", "Assembly & rough cut", "Advanced editing techniques", "Colour correction & grading", "Final export"],
+  },
+];
+
 export const courses: Course[] = [
+  {
+    slug: "film-academy",
+    title: "Film Academy",
+    kicker: "4-week flagship",
+    description:
+      "From camera settings to a graded final film in four weeks — manual exposure, gimbal movement, a live model shoot and a full edit and colour grade, taught on real shoots.",
+    duration: "4 weeks",
+    level: "Beginner → Pro",
+    image: f("mann-mohini", 3, "A dancer throws a blue dupatta into the wind — Mann Mohini", 60),
+    outcomes: [
+      "Shoot confidently in full manual — exposure, lenses and focus",
+      "Move the camera with a gimbal: orbits, tracking shots, transitions",
+      "Direct talent and run a live model shoot with a crew",
+      "Edit, colour grade and export a finished film",
+    ],
+    modules: academyPhases.map((p) => ({ title: p.title, lessons: p.items })),
+    phases: academyPhases,
+    format: "Hands-on batches — shoot, edit and grade a real project",
+  },
   {
     slug: "colour-grading",
     title: "Colour Grading",
@@ -531,7 +551,7 @@ export const courses: Course[] = [
     duration: "6 hrs",
     level: "Intermediate",
     price: 3999,
-    image: f("kaafi-hai", 3, "Natural backlight in a frame from Kaafi Hai", 46),
+    image: f("buransi-phool-si", 3, "A woman smiles from a car window in soft daylight — from Buransi Phool Si", 40),
     outcomes: [
       "Light faces with one, two and three sources",
       "Use practicals and negative fill",
@@ -588,7 +608,7 @@ export const about = {
     { value: "49K+", label: "Views on released films" },
     { value: "3-in-1", label: "DOP · Edit · DI" },
   ],
-  collaborators: ["7hills music", "Navodit Arya", "Jay Snehi", "MC Deep", "Kunal & Haze", "Gumnaam Kalakaar"],
+  collaborators: ["7hills music", "Navodit Arya", "Jay Snehi", "Kunal & Haze"],
   locations: ["Dehradun", "Mumbai", "Nepal", "Harshil", "Chennai", "Bangalore"],
 };
 

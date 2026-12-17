@@ -14,7 +14,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-black px-[var(--gutter)] pb-16 pt-20 md:pb-24 md:pt-36">
       <PauseOffscreen className="pointer-events-none absolute inset-0">
-        <div className="leak left-[-10%] top-[10%] h-[70vmax] w-[70vmax] bg-[radial-gradient(circle,rgb(217_164_91/0.16),transparent_60%)]" />
+        <div className="leak left-[-10%] top-[10%] h-[70vmax] w-[70vmax] bg-[radial-gradient(circle,rgb(227_176_75/0.16),transparent_60%)]" />
         <div className="leak bottom-[-30%] right-[-20%] h-[60vmax] w-[60vmax] bg-[radial-gradient(circle,rgb(196_53_43/0.10),transparent_60%)] [animation-delay:-9s]" />
       </PauseOffscreen>
 

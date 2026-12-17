@@ -23,7 +23,7 @@ export function WebCollab() {
       {/* Its own light — cool blue + tungsten — so it doesn't read as a second Contact section */}
       <PauseOffscreen className="pointer-events-none absolute inset-0">
         <div className="leak right-[-15%] top-[-10%] h-[65vmax] w-[65vmax] bg-[radial-gradient(circle,rgb(110_130_255/0.12),transparent_60%)]" />
-        <div className="leak bottom-[-35%] left-[-15%] h-[60vmax] w-[60vmax] bg-[radial-gradient(circle,rgb(217_164_91/0.12),transparent_60%)] [animation-delay:-7s]" />
+        <div className="leak bottom-[-35%] left-[-15%] h-[60vmax] w-[60vmax] bg-[radial-gradient(circle,rgb(227_176_75/0.12),transparent_60%)] [animation-delay:-7s]" />
       </PauseOffscreen>
 
       <div className="relative mx-auto max-w-[1600px]">

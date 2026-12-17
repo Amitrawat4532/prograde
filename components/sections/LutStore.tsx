@@ -18,7 +18,7 @@ export function LutStore() {
         <header className="mb-8 grid gap-5 md:mb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow mb-5" data-reveal="fade">
-              03 — Prograde LUTs
+              04 — Prograde LUTs
             </p>
             <RevealText
               id="luts-title"
@@ -74,7 +74,7 @@ export function LutStore() {
         {/* Bundle */}
         <div
           data-reveal="clip"
-          className="mt-14 grid items-center gap-6 border border-amber/40 bg-[radial-gradient(ellipse_at_0%_0%,rgb(217_164_91/0.14),transparent_60%)] p-6 md:mt-20 md:grid-cols-[1fr_auto] md:p-10"
+          className="mt-14 grid items-center gap-6 border border-amber/40 bg-[radial-gradient(ellipse_at_0%_0%,rgb(227_176_75/0.14),transparent_60%)] p-6 md:mt-20 md:grid-cols-[1fr_auto] md:p-10"
         >
           <div>
             <p className="meta text-amber">Bundle — {lutBundle.count} LUTs</p>

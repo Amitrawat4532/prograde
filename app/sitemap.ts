@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: u("/"), changeFrequency: "weekly", priority: 1 },
     ...lutPacks.map((p) => ({ url: u(`/luts/${p.slug}`), changeFrequency: "monthly" as const, priority: 0.9 })),
+    { url: u("/courses"), changeFrequency: "monthly" as const, priority: 0.85 },
     ...courses.map((c) => ({ url: u(`/courses/${c.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...projects.map((p) => ({ url: u(`/work/${p.slug}`), changeFrequency: "yearly" as const, priority: 0.7 })),
     ...["/terms", "/privacy", "/refund-policy", "/delivery-policy", "/contact-us"].map((p) => ({ url: u(p), changeFrequency: "yearly" as const, priority: 0.3 })),

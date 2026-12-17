@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Course } from "@/lib/content";
+import { courseMeta, type Course } from "@/lib/content";
 import { formatPrice } from "@/lib/site";
 
 export function CourseCard({ course, index }: { course: Course; index: number }) {
@@ -20,6 +20,7 @@ export function CourseCard({ course, index }: { course: Course; index: number })
             />
           </div>
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+          <div aria-hidden className="absolute inset-0 border border-amber/0 transition-colors duration-500 group-hover:border-amber/40" />
           <div className="tilt-pop absolute inset-x-0 bottom-0 p-5">
             <p className="meta text-amber">
               {String(index + 1).padStart(2, "0")} — {course.kicker}
@@ -31,10 +32,8 @@ export function CourseCard({ course, index }: { course: Course; index: number })
         </div>
         <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink-2">{course.description}</p>
         <p className="meta mt-4 flex items-center justify-between border-t border-line pt-3 text-[0.62rem]!">
-          <span>
-            {course.lessons} lessons · {course.duration}
-          </span>
-          <span className="text-amber">{formatPrice(course.price)} →</span>
+          <span>{courseMeta(course)}</span>
+          <span className="text-amber">{course.price === undefined ? "Enquire" : formatPrice(course.price)} →</span>
         </p>
       </Link>
     </article>

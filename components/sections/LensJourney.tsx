@@ -140,7 +140,7 @@ function Journey({ lite }: { lite: boolean }) {
       <div ref={stage} className="sticky top-0 h-svh overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgb(217_164_91/0.10),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgb(227_176_75/0.10),transparent_70%)]"
         />
         <div className="absolute inset-0">
           {near && <LensJourneyCanvas active={inView && !covered && !paused} lite={lite} />}
@@ -176,11 +176,11 @@ function Journey({ lite }: { lite: boolean }) {
         <div
           ref={ring}
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[1000px] w-[1000px] rounded-full opacity-0 will-change-transform [background:radial-gradient(circle,transparent_63%,rgb(255_196_120/0.55)_69%,rgb(217_164_91/0.18)_72%,transparent_76%)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[1000px] w-[1000px] rounded-full opacity-0 will-change-transform [background:radial-gradient(circle,transparent_63%,rgb(255_196_120/0.55)_69%,rgb(227_176_75/0.18)_72%,transparent_76%)]"
         />
 
         <div className="absolute left-0 top-0 px-[var(--gutter)] pt-24 lg:pt-28">
-          <p className="eyebrow mb-4">02 — Process</p>
+          <p className="eyebrow mb-4">03 — Process</p>
           <h2 id="lens-title" className="display max-w-[12ch] text-[clamp(2rem,4.5vw,4rem)]">
             How an image <span className="serif italic normal-case tracking-normal text-ink-2">is made</span>
           </h2>

@@ -136,7 +136,7 @@ export function Lens({ controls, detail = "full" }: Props) {
       rubber: new THREE.MeshStandardMaterial({ color: "#161616", metalness: 0.25, roughness: 0.7, envMapIntensity: 1.4 }),
       bore: new THREE.MeshStandardMaterial({ color: "#020202", metalness: 0, roughness: 1, side: THREE.BackSide }),
       band: new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0.2, roughness: 0.5, depthWrite: false }),
-      amber: new THREE.MeshStandardMaterial({ color: "#d9a45b", emissive: "#5a3510", metalness: 0.6, roughness: 0.3 }),
+      amber: new THREE.MeshStandardMaterial({ color: "#e3b04b", emissive: "#5a3510", metalness: 0.6, roughness: 0.3 }),
       glass: new THREE.MeshPhysicalMaterial({
         color: "#05070a",
         metalness: 0.1,

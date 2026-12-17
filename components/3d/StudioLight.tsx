@@ -22,7 +22,7 @@ export function StudioLight({ resolution = 256 }: { resolution?: number }) {
         {/* ring catch-light — the classic lens-ad reflection */}
         <Lightformer form="ring" intensity={3} color="#ffffff" position={[2.5, 1.5, 5]} scale={1.1} />
         {/* tungsten floor bounce */}
-        <Lightformer form="rect" intensity={2.5} color="#d9a45b" position={[0, -4, -1]} rotation-x={-Math.PI / 2} scale={[12, 1.2, 1]} />
+        <Lightformer form="rect" intensity={2.5} color="#e3b04b" position={[0, -4, -1]} rotation-x={-Math.PI / 2} scale={[12, 1.2, 1]} />
       </Environment>
     </>
   );

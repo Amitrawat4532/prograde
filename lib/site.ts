@@ -15,10 +15,12 @@ export const site = {
   tagline: "Visual stories crafted frame by frame.",
   description:
     "Prograde is the studio of Subodit Arya — a cinematographer, colourist and editor working between Dehradun and Mumbai — shooting music videos, brand films and commercials, and selling professional LUT packs and online colour grading courses.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prograde.in",
+  /** Public domain shown in messages, independent of the deploy URL. */
+  domain: "cinematicman.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cinematicman.com/",
   locations: ["Dehradun", "Mumbai"],
-  basedIn: "Dehradun ⇄ Mumbai, India",
-
+  basedIn: "Dehradun",
+ siteLogo: "/sitelogo_transparent.png",
   social: {
     instagram: "https://www.instagram.com/cinematic_man.09/",
     // Instagram DM deep link — the fallback buying/booking channel.
@@ -29,7 +31,7 @@ export const site = {
   contact: {
     email: null as string | null,
     // Digits only, with country code, e.g. "919876543210".
-    whatsapp: null as string | null,
+    whatsapp: "919372298646",
   },
 
   /** Business details shown on the policy pages (Razorpay checks these). */
@@ -68,7 +70,7 @@ export function whatsappLink(text: string) {
 }
 
 /** WhatsApp chat with the web studio (Krevia), with a prefilled message. */
-export function studioWhatsappLink(text = `Hi Amit, I saw your work on ${site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} and I'd like a website.`) {
+export function studioWhatsappLink(text = `Hi Amit, I saw your work on ${site.domain} and I'd like a website.`) {
   return `https://wa.me/${site.webStudio.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 

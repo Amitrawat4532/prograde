@@ -121,7 +121,7 @@ export function InquiryForm({ kind, submitLabel, variant }: Props) {
 
     const scope = fd.getAll("scope").map(String).join(", ");
     const lines: (string | false)[] = [
-      `${titles[kind]} — via ${site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}`,
+      `${titles[kind]} — via ${site.domain}`,
       `Name: ${name}`,
       `Phone / WhatsApp: ${phone}`,
       !!get("email") && `Email: ${get("email")}`,

@@ -26,12 +26,12 @@ export default function OpengraphImage() {
             <span style={{ width: 12, height: 12, borderRadius: 12, background: "#c4352b" }} />
             {site.brandUpper}
           </span>
-          <span>{site.url.replace(/^https?:\/\//, "").toUpperCase()}</span>
+          <span>{site.domain.toUpperCase()}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 168, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8 }}>SUBODIT</div>
           <div style={{ fontSize: 168, fontWeight: 700, lineHeight: 0.86, letterSpacing: -8 }}>ARYA</div>
-          <div style={{ marginTop: 28, fontSize: 30, letterSpacing: 4, color: "#d9a45b" }}>
+          <div style={{ marginTop: 28, fontSize: 30, letterSpacing: 4, color: "#e3b04b" }}>
             CINEMATOGRAPHER · DIRECTOR · COLOURIST
           </div>
         </div>

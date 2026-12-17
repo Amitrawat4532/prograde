@@ -3,7 +3,6 @@ import { Work } from "@/components/sections/Work";
 import { LensJourney } from "@/components/sections/LensJourney";
 import { LutStore } from "@/components/sections/LutStore";
 import { Courses } from "@/components/sections/Courses";
-import { About } from "@/components/sections/About";
 import { WebCollab } from "@/components/sections/WebCollab";
 import { Contact } from "@/components/sections/Contact";
 import { MobileDock } from "@/components/navigation/MobileDock";
@@ -13,8 +12,8 @@ import { site } from "@/lib/site";
 
 /**
  * One continuous film, cut tight for phones:
- * black → hero (real-frame reel) → films → [desktop: lens] → LUT store →
- * courses → about + services → collaboration → contact → black.
+ * black → hero banner → courses → films → [desktop: lens] → LUT store →
+ * about + services → collaboration → contact → black.
  */
 export default function Home() {
   return (
@@ -71,11 +70,10 @@ export default function Home() {
         }}
       />
       <Hero />
+      <Courses />
       <Work />
       <LensJourney />
       <LutStore />
-      <Courses />
-      <About />
       <WebCollab />
       <Contact />
       <MobileDock />

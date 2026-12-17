@@ -6,12 +6,12 @@ import { site } from "@/lib/site";
 import { lockScroll } from "@/lib/scroll";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { CartButton } from "@/components/products/BuyButton";
+import Image from "next/image";
 
 const links = [
   { href: "/#work", label: "Work" },
   { href: "/#luts", label: "LUTs" },
-  { href: "/#courses", label: "Courses" },
-  { href: "/#about", label: "About" },
+  { href: "/courses", label: "Courses" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -76,19 +76,19 @@ export function Nav() {
     >
       <nav
         aria-label="Primary"
-        className="relative mx-auto flex h-14 items-center justify-between gap-6 border border-transparent px-0 transition-[background-color,border-color,padding,height] duration-700 ease-[var(--ease-out)] group-data-[compact=true]/nav:h-12 group-data-[compact=true]/nav:border-line group-data-[compact=true]/nav:bg-black/80 group-data-[compact=true]/nav:px-4"
+        className="relative mx-auto flex h-full items-center   justify-between gap-6  px-0 transition-[background-color,border-color,padding,height] duration-700 ease-[var(--ease-out)] group-data-[compact=true]/nav:h-full group-data-[compact=true]/nav:border-line group-data-[compact=true]/nav:bg-black/80 group-data-[compact=true]/nav:px-4 rounded-2xl"
       >
         <Link href="/" className="relative z-10 flex items-baseline gap-3" aria-label={`${site.brand} — ${site.name}, home`} onClick={close}>
-          <span className="text-[0.95rem] font-semibold tracking-[0.22em]">{site.brandUpper}</span>
+          <Image src={site.siteLogo} width={120} height={120} alt={site.brand}  className="w-[80px] h-[80px] sm:w-[150px] sm:h-[150px] object-contain" />
           <span className="meta hidden text-muted transition-opacity duration-500 sm:inline group-data-[compact=true]/nav:opacity-0">
-            by {site.name}
+            {/* by {site.name} */}
           </span>
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="meta link-u py-1 text-ink-2 transition-colors hover:text-ink">
+              <Link href={l.href} className="meta link-u py-1 text-ink-2 transition-colors hover:text-ink text-[15px]!">
                 {l.label}
               </Link>
             </li>
@@ -96,11 +96,11 @@ export function Nav() {
         </ul>
 
         <div className="relative z-10 flex items-center gap-3">
-          <Link href="/account" className="meta link-u hidden py-1 text-ink-2 transition-colors hover:text-ink lg:inline" onClick={close}>
+          <Link href="/account" className="meta link-u hidden py-1 text-ink-2 transition-colors hover:text-ink lg:inline text-[15px]!" onClick={close}>
             {user ? "Account" : "Sign in"}
           </Link>
-          <CartButton className="meta flex h-10 items-center px-1 text-ink-2 transition-colors hover:text-ink" />
-          <Link href="/#luts" className="btn btn-solid hidden! h-10! px-4! sm:inline-flex!" onClick={close}>
+          <CartButton className="meta flex h-10 items-center px-1 text-ink-2 transition-colors hover:text-ink text-[12px]!" />
+          <Link href="/#luts" className="btn btn-solid hidden! h-10! px-4! sm:inline-flex! text-[12px]!" onClick={close}>
             Shop LUTs
           </Link>
           <button

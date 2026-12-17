@@ -24,8 +24,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-ink-2">
             <li><Link className="link-u" href="/#work">Films</Link></li>
             <li><Link className="link-u" href="/#luts">LUT store</Link></li>
-            <li><Link className="link-u" href="/#courses">Courses</Link></li>
-            <li><Link className="link-u" href="/#about">About</Link></li>
+            <li><Link className="link-u" href="/courses">Courses</Link></li>
             <li><Link className="link-u" href="/#contact">Contact</Link></li>
           </ul>
         </nav>
@@ -70,7 +69,7 @@ export function Footer() {
 
       <div className="mx-auto mt-10 flex max-w-[1600px] items-end justify-between gap-6 md:mt-24">
         <p aria-hidden className="serif select-none text-[clamp(4rem,16vw,15rem)] italic leading-[0.8] text-ink/10">
-          Fin.
+          Cinematic Man
         </p>
         <p className="meta pb-3 text-muted">© {site.brand} · {site.name}</p>
       </div>

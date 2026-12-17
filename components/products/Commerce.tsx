@@ -98,7 +98,7 @@ export function CommerceProvider({ children }: { children: ReactNode }) {
             name: auth.profile?.full_name ?? undefined,
             contact: auth.profile?.phone ?? undefined,
           },
-          theme: { color: "#d9a45b", backdrop_color: "#050505" },
+          theme: { color: "#e3b04b", backdrop_color: "#050505" },
           modal: {
             confirm_close: true,
             ondismiss: () => {

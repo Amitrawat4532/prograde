@@ -16,7 +16,7 @@ export function Work() {
         <header className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow mb-5" data-reveal="fade">
-              01 — Selected work
+              02 — Selected work
             </p>
             <RevealText id="work-title" lines={["Selected", "work"]} className="display text-[clamp(3.2rem,15vw,9rem)]" />
           </div>

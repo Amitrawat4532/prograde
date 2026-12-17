@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { SignInForm } from "@/components/auth/SignInForm";
-import { courses, lutBundle, lutPacks } from "@/lib/content";
+import { courseMeta, courses, lutBundle, lutPacks } from "@/lib/content";
 import { formatPrice, site } from "@/lib/site";
 
 type OrderRow = {
@@ -23,7 +23,7 @@ function describe(id: string) {
   if (lut) return { name: `${lut.name} LUT pack`, kind: "lut" as const, image: lut.image, href: `/luts/${lut.slug}`, meta: `${lut.count} LUTs · .cube` };
   if (id === lutBundle.slug) return { name: lutBundle.name, kind: "bundle" as const, image: lutPacks[0].image, href: "/#luts", meta: `All ${lutBundle.count} LUTs` };
   const course = courses.find((c) => c.slug === id);
-  if (course) return { name: course.title, kind: "course" as const, image: course.image, href: `/courses/${course.slug}`, meta: `${course.lessons} lessons · ${course.duration}` };
+  if (course) return { name: course.title, kind: "course" as const, image: course.image, href: `/courses/${course.slug}`, meta: courseMeta(course) };
   return { name: id, kind: "lut" as const, image: lutPacks[0].image, href: "/", meta: "" };
 }
 

@@ -14,7 +14,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms & Conditions" path="/terms">
       <p>
-        These terms apply to {site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} (the &ldquo;site&rdquo;) and to
+        These terms apply to {site.domain} (the &ldquo;site&rdquo;) and to
         everything sold on it. The site and store are run by <strong>{legal.owner}</strong> under the name {brand}
         (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By using the site or buying from it, you agree to these terms.
       </p>
