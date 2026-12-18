@@ -112,7 +112,7 @@ export function Hero() {
                     fill
                     sizes="(min-width: 640px) 20vw, 40vw"
                     quality={55}
-                    preload={r === 0 && c < 2}
+                    loading="eager"
                     className="object-cover"
                     style={{ objectPosition: `${still.focus ?? 50}% 50%` }}
                   />

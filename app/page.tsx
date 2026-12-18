@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 
 /**
  * One continuous film, cut tight for phones:
- * banner → courses → process → the filmmaker → the builder → contact. Films and LUTs live on /work and /luts.
+ * banner → courses → the filmmaker → process → the builder → contact. Films and LUTs live on /work and /luts.
  */
 export default function Home() {
   return (
@@ -68,8 +68,8 @@ export default function Home() {
       />
       <Hero />
       <Courses />
-      <LensJourney />
       <Filmmaker />
+      <LensJourney />
       <Builder />
       <Contact />
       <MobileDock />

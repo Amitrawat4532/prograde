@@ -49,7 +49,7 @@ function Journey({ lite }: { lite: boolean }) {
 
   const inView = useInView(section, "100px");
   // Fetch three.js only once the section is about a screen away.
-  const near = useInView(section, "100% 0px", true);
+  const near = useInView(section, "50% 0px", true);
   const paused = useSitePaused();
   // Once the photo covers the screen the lens is invisible — stop rendering it.
   const [covered, setCovered] = useState(false);
