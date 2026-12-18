@@ -94,7 +94,7 @@ function engravingTexture() {
   ctx.fillStyle = "rgba(236,232,225,0.92)";
   ctx.font = "600 34px ui-monospace, Menlo, monospace";
   ctx.textBaseline = "middle";
-  const text = "PROGRADE   CINE 35 mm   T1.5      ∞    10    5    3    2    1.5    1 m";
+  const text = "cinematicman   CINE 35 mm   T1.5      ∞    10    5    3    2    1.5    1 m";
   ctx.fillText(text, 40, 34);
   ctx.fillStyle = "rgba(217,164,91,0.95)";
   ctx.fillRect(40, 70, 1200, 2);

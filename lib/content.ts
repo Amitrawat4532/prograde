@@ -373,7 +373,7 @@ export const lutPacks: LutPack[] = [
 
 export const lutBundle = {
   slug: "complete-collection",
-  name: "The Prograde Collection",
+  name: "The cinematicman Collection",
   count: lutPacks.reduce((n, p) => n + p.count, 0),
   price: 2499,
   compareAt: lutPacks.reduce((n, p) => n + (p.compareAt ?? p.price), 0),

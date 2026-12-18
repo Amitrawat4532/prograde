@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "Prograde",
-    "Prograde LUTs",
+    "cinematicman",
+    "cinematicman LUTs",
     "Subodit Arya",
     "cinematographer Dehradun",
     "cinematographer Mumbai",

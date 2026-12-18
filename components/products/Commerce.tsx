@@ -243,7 +243,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-start justify-center gap-4">
               <p className="text-ink-2">Your cart is empty.</p>
-              <Link href="/#luts" onClick={dismiss} className="btn btn-amber">
+              <Link href="/luts" onClick={dismiss} className="btn btn-amber">
                 Browse LUTs →
               </Link>
             </div>

@@ -9,9 +9,9 @@ import { CartButton } from "@/components/products/BuyButton";
 import Image from "next/image";
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#luts", label: "LUTs" },
-  { href: "/courses", label: "Courses" },
+  { href: "/#courses", label: "Courses" },
+  { href: "/work", label: "Work" },
+  { href: "/luts", label: "LUTs" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -76,10 +76,10 @@ export function Nav() {
     >
       <nav
         aria-label="Primary"
-        className="relative mx-auto flex h-full items-center   justify-between gap-6  px-0 transition-[background-color,border-color,padding,height] duration-700 ease-[var(--ease-out)] group-data-[compact=true]/nav:h-full group-data-[compact=true]/nav:border-line group-data-[compact=true]/nav:bg-black/80 group-data-[compact=true]/nav:px-4 rounded-2xl"
+        className="relative mx-auto flex h-full items-center justify-between gap-6 rounded-2xl border border-amber/25 bg-black/80 px-4 py-1 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md transition-[background-color,border-color] duration-700 ease-[var(--ease-out)] sm:px-6"
       >
         <Link href="/" className="relative z-10 flex items-baseline gap-3" aria-label={`${site.brand} — ${site.name}, home`} onClick={close}>
-          <Image src={site.siteLogo} width={120} height={120} alt={site.brand}  className="w-[80px] h-[80px] sm:w-[150px] sm:h-[150px] object-contain" />
+          <Image src={site.siteLogo} width={120} height={120} alt={site.brand}  className="h-[56px] w-[56px] object-contain sm:h-[84px] sm:w-[84px]" />
           <span className="meta hidden text-muted transition-opacity duration-500 sm:inline group-data-[compact=true]/nav:opacity-0">
             {/* by {site.name} */}
           </span>
@@ -100,7 +100,7 @@ export function Nav() {
             {user ? "Account" : "Sign in"}
           </Link>
           <CartButton className="meta flex h-10 items-center px-1 text-ink-2 transition-colors hover:text-ink text-[12px]!" />
-          <Link href="/#luts" className="btn btn-solid hidden! h-10! px-4! sm:inline-flex! text-[12px]!" onClick={close}>
+          <Link href="/luts" className="btn btn-solid hidden! h-10! px-4! sm:inline-flex! text-[12px]!" onClick={close}>
             Shop LUTs
           </Link>
           <button
@@ -149,7 +149,7 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex flex-col gap-6">
-          <Link href="/#luts" onClick={close} className="btn btn-amber w-full justify-center">
+          <Link href="/luts" onClick={close} className="btn btn-amber w-full justify-center">
             Shop LUTs
           </Link>
           <div className="meta flex justify-between text-muted">

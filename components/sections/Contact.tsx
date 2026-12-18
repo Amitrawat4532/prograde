@@ -20,7 +20,7 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-[1600px]">
         <p className="eyebrow mb-6" data-reveal="fade">
-          07 — Contact
+          Contact
         </p>
         <RevealText
           id="contact-title"

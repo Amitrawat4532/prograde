@@ -1,9 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
-import { Work } from "@/components/sections/Work";
-import { LensJourney } from "@/components/sections/LensJourney";
-import { LutStore } from "@/components/sections/LutStore";
+import { Builder, Filmmaker } from "@/components/sections/People";
 import { Courses } from "@/components/sections/Courses";
-import { WebCollab } from "@/components/sections/WebCollab";
+import { LensJourney } from "@/components/sections/LensJourney";
 import { Contact } from "@/components/sections/Contact";
 import { MobileDock } from "@/components/navigation/MobileDock";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -12,8 +10,7 @@ import { site } from "@/lib/site";
 
 /**
  * One continuous film, cut tight for phones:
- * black → hero banner → courses → films → [desktop: lens] → LUT store →
- * about + services → collaboration → contact → black.
+ * banner → courses → process → the filmmaker → the builder → contact. Films and LUTs live on /work and /luts.
  */
 export default function Home() {
   return (
@@ -71,10 +68,9 @@ export default function Home() {
       />
       <Hero />
       <Courses />
-      <Work />
       <LensJourney />
-      <LutStore />
-      <WebCollab />
+      <Filmmaker />
+      <Builder />
       <Contact />
       <MobileDock />
     </>

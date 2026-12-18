@@ -18,7 +18,7 @@ export function LutStore() {
         <header className="mb-8 grid gap-5 md:mb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow mb-5" data-reveal="fade">
-              04 — Prograde LUTs
+              LUT packs
             </p>
             <RevealText
               id="luts-title"

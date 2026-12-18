@@ -1,4 +1,4 @@
--- Prograde store: products, profiles, orders (one per checkout, any number of
+-- cinematicman store: products, profiles, orders (one per checkout, any number of
 -- products — the cart), purchases (entitlements) and
 -- the private bucket that holds the LUT files.
 --
@@ -150,7 +150,7 @@ insert into public.products (id, kind, name, price_paise, file_path, includes) v
   ('monsoon-noir',               'lut',    'Monsoon Noir LUT pack',            74900,  'monsoon-noir.zip',   '{}'),
   ('amber-reel',                 'lut',    'Amber Reel LUT pack',              89900,  'amber-reel.zip',     '{}'),
   ('storyreel',                  'lut',    'Storyreel LUT pack',               99900,  'storyreel.zip',      '{}'),
-  ('complete-collection',        'bundle', 'The Prograde Collection',          249900, null,
+  ('complete-collection',        'bundle', 'The cinematicman Collection',          249900, null,
      '{himalayan-mist,monsoon-noir,amber-reel,storyreel}'),
   ('colour-grading',             'course', 'Colour Grading course',            499900, null, '{}'),
   ('cinematography-masterclass', 'course', 'Cinematography Masterclass',       699900, null, '{}'),

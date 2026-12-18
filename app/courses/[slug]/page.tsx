@@ -139,7 +139,7 @@ async function CourseDetail({ params }: { params: PageProps<"/courses/[slug]">["
 
         <section aria-labelledby="other" className="mt-32">
           <h2 id="other" className="eyebrow mb-8">
-            Other courses
+            Other coursesssssss 
           </h2>
           <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (

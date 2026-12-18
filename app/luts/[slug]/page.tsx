@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/luts/[slug]">): P
     title: `${p.name} LUT Pack — ${p.count} cinematic LUTs`,
     description: `${p.description} ${p.count} .cube LUTs for ${p.software.slice(0, 3).join(", ")} and more.`,
     alternates: { canonical: `/luts/${p.slug}` },
-    openGraph: { title: `Prograde ${p.name} LUT Pack`, description: p.subtitle, images: [{ url: p.image.src, alt: p.image.alt }] },
+    openGraph: { title: `cinematicman ${p.name} LUT Pack`, description: p.subtitle, images: [{ url: p.image.src, alt: p.image.alt }] },
   };
 }
 
@@ -29,7 +29,7 @@ async function Product({ params }: { params: PageProps<"/luts/[slug]">["params"]
   const p = getLutPack(slug);
   if (!p) notFound();
   const others = lutPacks.filter((o) => o.slug !== p.slug);
-  const item = `Prograde ${p.name} LUT pack`;
+  const item = `cinematicman ${p.name} LUT pack`;
 
   return (
     <article className="page-enter px-[var(--gutter)] pb-32 pt-28">
@@ -46,7 +46,7 @@ async function Product({ params }: { params: PageProps<"/luts/[slug]">["params"]
       />
       <div className="mx-auto max-w-[1600px]">
         <nav aria-label="Breadcrumb" className="meta mb-10 flex gap-3 text-muted">
-          <Link href="/#luts" className="link-u text-ink-2">
+          <Link href="/luts" className="link-u text-ink-2">
             LUT store
           </Link>
           <span aria-hidden>/</span>

@@ -7,7 +7,7 @@ import { catalog } from "./catalog";
  * The cart: a list of product ids, saved in localStorage (no account or server
  * needed until checkout). Digital goods, so each product appears at most once.
  */
-const KEY = "prograde-cart";
+const KEY = "cinematicman-cart";
 let items: string[] = [];
 let loaded = false;
 const listeners = new Set<() => void>();

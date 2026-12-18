@@ -22,9 +22,9 @@ export function Footer() {
         <nav aria-label="Footer">
           <p className="eyebrow mb-4">Index</p>
           <ul className="space-y-2 text-sm text-ink-2">
-            <li><Link className="link-u" href="/#work">Films</Link></li>
-            <li><Link className="link-u" href="/#luts">LUT store</Link></li>
-            <li><Link className="link-u" href="/courses">Courses</Link></li>
+            <li><Link className="link-u" href="/#courses">Courses</Link></li>
+            <li><Link className="link-u" href="/work">Films</Link></li>
+            <li><Link className="link-u" href="/luts">LUT store</Link></li>
             <li><Link className="link-u" href="/#contact">Contact</Link></li>
           </ul>
         </nav>
@@ -67,12 +67,7 @@ export function Footer() {
         </ul>
       </nav>
 
-      <div className="mx-auto mt-10 flex max-w-[1600px] items-end justify-between gap-6 md:mt-24">
-        <p aria-hidden className="serif select-none text-[clamp(4rem,16vw,15rem)] italic leading-[0.8] text-ink/10">
-          Cinematic Man
-        </p>
-        <p className="meta pb-3 text-muted">© {site.brand} · {site.name}</p>
-      </div>
+      <p className="meta mx-auto mt-10 max-w-[1600px] text-muted">© {site.brand} · {site.name}</p>
     </footer>
   );
 }

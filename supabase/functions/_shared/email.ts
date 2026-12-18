@@ -1,7 +1,7 @@
 // Thank-you email via Resend (https://resend.com). Skipped quietly if not configured.
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const FROM = Deno.env.get("EMAIL_FROM") ?? "Prograde <hello@prograde.in>";
-const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://prograde.in").replace(/\/$/, "");
+const FROM = Deno.env.get("EMAIL_FROM") ?? "cinematicman <hello@cinematicman.in>";
+const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://cinematicman.in").replace(/\/$/, "");
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -28,7 +28,7 @@ export async function sendThankYou(opts: {
   const html = `
   <div style="background:#050505;padding:40px 0;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#ece8e1">
     <div style="max-width:520px;margin:0 auto;padding:0 24px">
-      <p style="letter-spacing:.25em;font-size:12px;color:#8a847b;margin:0 0 32px">PROGRADE</p>
+      <p style="letter-spacing:.25em;font-size:12px;color:#8a847b;margin:0 0 32px">cinematicman</p>
       <h1 style="font-size:28px;line-height:1.1;margin:0 0 20px;text-transform:uppercase;letter-spacing:-.02em">Thank you for your purchase.</h1>
       <p style="font-size:16px;line-height:1.6;color:#b9b3a9;margin:0 0 8px">${hi}</p>
       <p style="font-size:16px;line-height:1.6;color:#b9b3a9;margin:0 0 24px">${next}</p>

@@ -86,9 +86,9 @@ npx supabase link --project-ref YOUR_PROJECT_REF
 npx supabase db push                     # tables, RLS, storage bucket, products + prices
 ```
 
-- **Auth → Email templates → Magic Link:** include the code, e.g. `Your Prograde code: {{ .Token }}`.
+- **Auth → Email templates → Magic Link:** include the code, e.g. `Your cinematicman code: {{ .Token }}`.
 - **Auth → SMTP:** add Resend's SMTP (smtp.resend.com) — Supabase's built-in mailer is limited to a few emails an hour.
-- **Auth → URL configuration:** Site URL `https://prograde.in`, redirect URL `https://prograde.in/**`.
+- **Auth → URL configuration:** Site URL `https://cinematicman.in`, redirect URL `https://cinematicman.in/**`.
 - **Storage → luts:** upload `himalayan-mist.zip`, `monsoon-noir.zip`, `amber-reel.zip`, `storyreel.zip`
   (names must match `file_path` in the products table).
 

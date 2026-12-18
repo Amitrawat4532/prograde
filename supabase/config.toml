@@ -1,5 +1,5 @@
 # Supabase CLI config (only the settings this project relies on; the CLI fills in defaults).
-project_id = "prograde"
+project_id = "cinematicman"
 
 # Razorpay calls this one directly — it has no user session. It authenticates
 # every request itself by checking the X-Razorpay-Signature HMAC instead.

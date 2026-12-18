@@ -11,7 +11,7 @@ export function MobileDock() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const blockers = ["#lens", "#luts", "#build", "#contact", "footer"].map((s) => document.querySelector(s)).filter(Boolean) as Element[];
+    const blockers = ["#lens", "#about", "#build", "#contact", "footer"].map((s) => document.querySelector(s)).filter(Boolean) as Element[];
     const blocked = new Set<Element>();
     let pastHero = false;
     const update = () => setShow(pastHero && blocked.size === 0);
@@ -54,7 +54,7 @@ export function MobileDock() {
       <Link href="/#contact" className="btn h-11! justify-center px-2!">
         Book a shoot
       </Link>
-      <Link href="/#luts" className="btn btn-amber h-11! justify-center px-2!">
+      <Link href="/luts" className="btn btn-amber h-11! justify-center px-2!">
         Shop LUTs −50%
       </Link>
     </div>

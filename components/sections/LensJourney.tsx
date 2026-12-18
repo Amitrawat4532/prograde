@@ -180,7 +180,7 @@ function Journey({ lite }: { lite: boolean }) {
         />
 
         <div className="absolute left-0 top-0 px-[var(--gutter)] pt-24 lg:pt-28">
-          <p className="eyebrow mb-4">03 — Process</p>
+          <p className="eyebrow mb-4">Process</p>
           <h2 id="lens-title" className="display max-w-[12ch] text-[clamp(2rem,4.5vw,4rem)]">
             How an image <span className="serif italic normal-case tracking-normal text-ink-2">is made</span>
           </h2>

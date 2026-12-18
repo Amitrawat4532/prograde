@@ -3,7 +3,7 @@ import { AccountView } from "@/components/account/AccountView";
 
 export const metadata: Metadata = {
   title: "Your account",
-  description: "Your Prograde LUT downloads, courses and purchase history.",
+  description: "Your cinematicman LUT downloads, courses and purchase history.",
   robots: { index: false, follow: false },
 };
 

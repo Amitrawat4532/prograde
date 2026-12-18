@@ -4,8 +4,8 @@
  */
 export const site = {
   /** The brand — store, courses, site identity. */
-  brand: "Prograde",
-  brandUpper: "PROGRADE",
+  brand: "cinematicman",
+  brandUpper: "cinematicman",
   /** The person behind it. */
   name: "Subodit Arya",
   shortName: "SUBODIT ARYA",
@@ -14,7 +14,7 @@ export const site = {
   roles: ["Director", "Colourist"],
   tagline: "Visual stories crafted frame by frame.",
   description:
-    "Prograde is the studio of Subodit Arya — a cinematographer, colourist and editor working between Dehradun and Mumbai — shooting music videos, brand films and commercials, and selling professional LUT packs and online colour grading courses.",
+    "cinematicman is the studio of Subodit Arya — a cinematographer, colourist and editor working between Dehradun and Mumbai — shooting music videos, brand films and commercials, and selling professional LUT packs and online colour grading courses.",
   /** Public domain shown in messages, independent of the deploy URL. */
   domain: "cinematicman.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cinematicman.com/",

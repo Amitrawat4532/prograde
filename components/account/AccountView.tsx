@@ -21,7 +21,7 @@ type OrderRow = {
 function describe(id: string) {
   const lut = lutPacks.find((p) => p.slug === id);
   if (lut) return { name: `${lut.name} LUT pack`, kind: "lut" as const, image: lut.image, href: `/luts/${lut.slug}`, meta: `${lut.count} LUTs · .cube` };
-  if (id === lutBundle.slug) return { name: lutBundle.name, kind: "bundle" as const, image: lutPacks[0].image, href: "/#luts", meta: `All ${lutBundle.count} LUTs` };
+  if (id === lutBundle.slug) return { name: lutBundle.name, kind: "bundle" as const, image: lutPacks[0].image, href: "/luts", meta: `All ${lutBundle.count} LUTs` };
   const course = courses.find((c) => c.slug === id);
   if (course) return { name: course.title, kind: "course" as const, image: course.image, href: `/courses/${course.slug}`, meta: courseMeta(course) };
   return { name: id, kind: "lut" as const, image: lutPacks[0].image, href: "/", meta: "" };
@@ -153,7 +153,7 @@ export function AccountView() {
               LUT packs {bundles.length > 0 && <span className="text-amber">· {bundles[0].name}</span>}
             </h2>
             {luts.length === 0 ? (
-              <Empty text="No LUT packs yet." cta={{ href: "/#luts", label: "Browse the LUT store" }} />
+              <Empty text="No LUT packs yet." cta={{ href: "/luts", label: "Browse the LUT store" }} />
             ) : (
               <ul className="grid gap-4 sm:grid-cols-2">
                 {luts.map((x) => (

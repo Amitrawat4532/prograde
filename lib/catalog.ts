@@ -32,7 +32,7 @@ const items: CatalogItem[] = [
     price: lutBundle.price,
     compareAt: lutBundle.compareAt,
     image: lutPacks[0].image,
-    href: "/#luts",
+    href: "/luts",
     meta: `All ${lutBundle.count} LUTs`,
     includes: lutPacks.map((p) => p.slug),
   },

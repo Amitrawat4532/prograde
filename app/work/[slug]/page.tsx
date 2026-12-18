@@ -43,7 +43,7 @@ async function Project({ params }: { params: PageProps<"/work/[slug]">["params"]
         </div>
         <div className="relative w-full px-[var(--gutter)] pb-6 pt-6 lg:pb-14 lg:pt-0">
           <div className="mx-auto max-w-[1600px]">
-            <Link href="/#work" className="meta link-u text-ink-2">
+            <Link href="/work" className="meta link-u text-ink-2">
               ← All films
             </Link>
             <p className="meta mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">

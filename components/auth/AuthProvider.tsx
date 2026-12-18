@@ -168,7 +168,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         >
           <div className="flex min-h-full flex-col px-6 pb-10 pt-6 sm:px-10">
             <div className="mb-12 flex items-center justify-between">
-              <p className="meta text-muted">Prograde account</p>
+              <p className="meta text-muted">cinematicman account</p>
               {/* Reset state directly — don't depend on the async `close` event alone */}
               <button type="button" onClick={() => finish(null)} className="btn-close">
                 Close <span aria-hidden>✕</span>
